@@ -44,4 +44,9 @@ class M_themes extends BaseModel
         if ($id > 0) $builder->where($this->primaryKey . ' !=', $id);
         return $builder->update(['is_active' => 'false']);
     }
+
+    public function deactivate_themes(int $id = 0)
+    {
+        return $this->deactivateThemes($id);
+    }
 }

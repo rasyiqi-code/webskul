@@ -150,4 +150,63 @@ class M_users extends BaseModel
         }
         return $data;
     }
+
+    public function email_exists(string $email, int $id = 0): bool
+    {
+        $builder = $this->db->table($this->table)
+            ->where('email', $email)
+            ->where('is_deleted', 'false');
+        if ($id > 0) {
+            $builder->where('id !=', $id);
+        }
+        return $builder->countAllResults() > 0;
+    }
+
+    public function activate_account(string $email): bool
+    {
+        if (empty($email)) return false;
+        $user = $this->db->table($this->table)->where('email', $email)->get()->getRow();
+        if (!$user) return false;
+        $updateData = ['is_deleted' => 'false'];
+        if (empty($user->password)) {
+            $updateData['password'] = password_hash('123456', PASSWORD_BCRYPT);
+        }
+        return $this->db->table($this->table)->where('email', $email)->update($updateData);
+    }
+
+    public function set_forgot_password_key(string $email, string $key): bool
+    {
+        return $this->db->table($this->table)
+            ->where('email', $email)
+            ->update([
+                'forgot_password_key' => $key,
+                'forgot_password_request_date' => date('Y-m-d H:i:s')
+            ]);
+    }
+
+    public function remove_forgot_password_key(int $id): bool
+    {
+        return $this->db->table($this->table)
+            ->where('id', $id)
+            ->update([
+                'forgot_password_key' => null,
+                'forgot_password_request_date' => null
+            ]);
+    }
+
+    public function reset_password(int $id, ?string $password = null): bool
+    {
+        if ($password === null) {
+            $request = service('request');
+            $password = $request->getPost('password');
+        }
+        if (empty($password)) return false;
+        return $this->db->table($this->table)
+            ->where('id', $id)
+            ->update([
+                'password' => password_hash($password, PASSWORD_BCRYPT),
+                'forgot_password_key' => null,
+                'forgot_password_request_date' => null
+            ]);
+    }
 }

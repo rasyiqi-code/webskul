@@ -31,7 +31,7 @@ class Posts extends AdminController
     public function create()
     {
         helper('form');
-        $id = _toInteger(service('uri')->getSegment(3));
+        $id = _toInteger(_segment(3));
         if (_isNaturalNumber($id)) {
             $this->vars['query'] = model('App\Models\M_helper')->rowObject($this->pk, $id, $this->table);
             $post_image = 'media_library/posts/medium/' . $this->vars['query']->post_image;
@@ -56,7 +56,7 @@ class Posts extends AdminController
     public function pagination()
     {
         if ($this->request->isAJAX()) {
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);
@@ -73,7 +73,7 @@ class Posts extends AdminController
     public function save()
     {
         if ($this->request->isAJAX()) {
-            $id = _toInteger(service('uri')->getSegment(3));
+            $id = _toInteger(_segment(3));
             if ($this->validation()) {
                 $dataset = $this->dataset();
                 $error_message = '';

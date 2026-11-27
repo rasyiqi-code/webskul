@@ -27,7 +27,7 @@ class Students extends AdminController
 
     public function profile()
     {
-        $id = _toInteger(service('uri')->getSegment(4));
+        $id = _toInteger(_segment(4));
         if (_isNaturalNumber($id)) {
             $m_students = model('App\Models\M_students');
             $data['student'] = $m_students->profile($id);
@@ -51,7 +51,7 @@ class Students extends AdminController
     public function pagination()
     {
         if ($this->request->isAJAX()) {
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);

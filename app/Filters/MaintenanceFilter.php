@@ -16,7 +16,7 @@ class MaintenanceFilter implements FilterInterface
     public function before(RequestInterface $request, $arguments = null)
     {
         $general  = session('general');
-        $segment1 = service('uri')->getSegment(1);
+        $segment1 = _segment(1);
 
         // Lewati cek jika tidak ada setting, sudah di halaman under-construction, atau halaman login
         $excludedSegments = ['under-construction', 'login', 'logout'];

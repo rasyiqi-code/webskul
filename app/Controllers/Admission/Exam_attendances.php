@@ -14,7 +14,7 @@ class Exam_attendances extends AdminController
 
     public function index()
     {
-        $exam_schedule_id = _toInteger(service('uri')->getSegment(4));
+        $exam_schedule_id = _toInteger(_segment(4));
         if (_isNaturalNumber($exam_schedule_id)) {
             $query = model('App\Models\M_helper')->rowObject('id', $exam_schedule_id, 'admission_exam_schedules');
             $data['title'] = 'Pengaturan Peserta Ujian Tes Tulis';
@@ -23,7 +23,7 @@ class Exam_attendances extends AdminController
             $data['content'] = 'admission/exam_attendances';
             return view('backend/index', $data);
         }
-        throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        return redirect()->to(site_url('admission/exam_schedules'));
     }
 
     public function get_prospective_students()

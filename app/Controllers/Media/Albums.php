@@ -27,7 +27,7 @@ class Albums extends \App\Controllers\AdminController
     public function pagination()
     {
         if ($this->request->isAJAX()) {
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);
@@ -43,7 +43,7 @@ class Albums extends \App\Controllers\AdminController
 
     public function form_upload()
     {
-        $id = _toInteger(service('uri')->getSegment(4));
+        $id = _toInteger(_segment(4));
         if (_isNaturalNumber($id)) {
             $query = model('App\Models\M_helper')->rowObject($this->pk, $id, $this->table);
             $this->vars['title'] = $query->album_title;
@@ -152,7 +152,7 @@ class Albums extends \App\Controllers\AdminController
 
     public function images_upload()
     {
-        $id = _toInteger(service('uri')->getSegment(4));
+        $id = _toInteger(_segment(4));
         if (_isNaturalNumber($id)) {
             $file = $this->request->getFile('file');
             if ($file && $file->isValid() && !$file->hasMoved()) {

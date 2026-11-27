@@ -32,7 +32,7 @@ new GridBuilder( _grid , {
       }
    ],
    extra_buttons: '<a href="' + _BASE_URL + '/admission/subject_national_exam_settings" class="btn btn-sm btn-default" data-toggle="tooltip" data-placement="top" data-original-title="Kembali"><i class="fa fa-mail-forward"></i></a>',
-   extra_params: { subject_setting_id: <?=service('uri')->getSegment(4)?> }
+   extra_params: { subject_setting_id: <?=_segment(4)?> }
 });
 
 new FormBuilder( _form , {
@@ -41,6 +41,6 @@ new FormBuilder( _form , {
       { label:'Mata Pelajaran', name:'subject_id', type:'select', datasource:DS.Subjects },
       { label:'Tampil di Form Pendaftaran?', name:'visibility', type:'select', datasource:DS.AdmissionFormVisibility }
    ],
-   extra_params: { subject_setting_id: <?=service('uri')->getSegment(4)?> }
+   extra_params: { subject_setting_id: <?=_segment(4)?> }
 });
 </script>

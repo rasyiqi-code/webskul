@@ -196,9 +196,9 @@
 					<div class="box-body">
 						<div class="form-group">
 							<?php
-							$post_categories = service('uri')->getSegment(4) ? explode(',', str_replace('+', '', $query->post_categories)) : [];
+							$post_categories = _segment(4) ? explode(',', str_replace('+', '', $query->post_categories)) : [];
 							foreach($option_categories->getResult() as $row) {
-								$checked = service('uri')->getSegment(3) ? (in_array($row->id, $post_categories) ? 'checked="checked"' : '') : '';
+								$checked = _segment(3) ? (in_array($row->id, $post_categories) ? 'checked="checked"' : '') : '';
 								echo '<div class="checkbox">';
 								echo '<label>';
 								echo '<input type="checkbox"'.$checked.' class="checkbox" name="category_name[]" value="'.$row->id.'">'.$row->category_name;
@@ -231,7 +231,7 @@
 						</div>
 						<div class="form-group">
 							<label class="control-label" for="post_comment_status">Komentar</label>
-							<?=form_dropdown('post_comment_status', ['open' => 'Diizinkan', 'close' => 'Tidak Diizinkan'], ($query ? $query->post_comment_status : ''), 'class="form-control input-sm" id="post_comment_status"');?>
+							<?=form_dropdown('post_comment_status', ['open' => 'Diizinkan', 'close' => 'Tidak Diizinkan'], ($query ? ($query->comment_status ?? $query->post_comment_status ?? 'open') : 'open'), 'class="form-control input-sm" id="post_comment_status"');?>
 						</div>
 						<div class="form-group">
 							<label class="control-label">Gambar</label>

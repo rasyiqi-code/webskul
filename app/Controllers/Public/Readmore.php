@@ -20,6 +20,9 @@ class Readmore extends PublicController
         if (!$query || filter_var($query->is_deleted, FILTER_VALIDATE_BOOLEAN)) {
             return redirect()->to(base_url());
         }
+        if (!isset($query->post_comment_status)) {
+            $query->post_comment_status = $query->comment_status ?? 'open';
+        }
         if ($query->post_status == 'draft') {
             return redirect()->to(base_url());
         }

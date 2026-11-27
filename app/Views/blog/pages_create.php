@@ -135,7 +135,7 @@ function submit_posts() {
                   </div>
                   <div class="form-group">
                      <label class="control-label" for="post_comment_status">Komentar</label>
-                     <?=form_dropdown('post_comment_status', ['open' => 'Diizinkan', 'close' => 'Tidak Diizinkan'], ($query ? $query->post_comment_status : ''), 'class="form-control select2 input-sm" id="post_comment_status"');?>
+                     <?=form_dropdown('post_comment_status', ['open' => 'Diizinkan', 'close' => 'Tidak Diizinkan'], ($query ? ($query->comment_status ?? $query->post_comment_status ?? 'open') : 'open'), 'class="form-control select2 input-sm" id="post_comment_status"');?>
                   </div>
                </div>
                <div class="box-footer">

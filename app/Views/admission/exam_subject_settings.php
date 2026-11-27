@@ -31,7 +31,7 @@ new GridBuilder( _grid , {
       },
       { header:'Mata Pelajaran', renderer:'subject_name' }
    ],
-   extra_params: { subject_setting_id: <?=service('uri')->getSegment(4)?> },
+   extra_params: { subject_setting_id: <?=_segment(4)?> },
    resize_column: 4
 });
 
@@ -40,6 +40,6 @@ new FormBuilder( _form , {
    fields: [
       { label:'Mata Pelajaran', name:'subject_id', type:'select', datasource:DS.Subjects }
    ],
-   extra_params: { subject_setting_id: <?=service('uri')->getSegment(4)?> }
+   extra_params: { subject_setting_id: <?=_segment(4)?> }
 });
 </script>

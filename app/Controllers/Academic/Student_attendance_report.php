@@ -23,7 +23,7 @@ class Student_attendance_report extends AdminController
     public function pagination()
     {
         if ($this->request->isAJAX()) {
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);

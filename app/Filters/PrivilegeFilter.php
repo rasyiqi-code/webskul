@@ -22,7 +22,7 @@ class PrivilegeFilter implements FilterInterface
             return;
         }
 
-        $segment1       = service('uri')->getSegment(1);
+        $segment1       = _segment(1);
 
         // Jika user tidak punya privilege untuk segment ini, redirect ke beranda
         if (!in_array($segment1, $userPrivileges ?? [])) {

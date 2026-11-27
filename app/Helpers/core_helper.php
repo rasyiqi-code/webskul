@@ -14,6 +14,18 @@ if (!function_exists('_toInteger')) {
     }
 }
 
+if (!function_exists('_segment')) {
+    function _segment(int $number, $default = '') {
+        try {
+            $segments = service('uri')->getSegments();
+            $idx = $number - 1;
+            return isset($segments[$idx]) ? $segments[$idx] : $default;
+        } catch (\Throwable $e) {
+            return $default;
+        }
+    }
+}
+
 if (!function_exists('copyright')) {
     function copyright($year = '', $link = '', $company_name = '') {
         if (!_isValidYear($year)) return;

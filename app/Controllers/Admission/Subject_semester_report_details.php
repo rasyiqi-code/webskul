@@ -14,7 +14,7 @@ class Subject_semester_report_details extends AdminController
 
     public function index()
     {
-        $subject_setting_id = service('uri')->getSegment(4);
+        $subject_setting_id = _segment(4);
         if ($subject_setting_id) {
             $helper = model('App\Models\M_helper');
             $query = $helper->rowObject($this->pk, $subject_setting_id, 'admission_subject_settings');
@@ -41,7 +41,7 @@ class Subject_semester_report_details extends AdminController
     {
         if ($this->request->isAJAX()) {
             $subject_setting_id = _toInteger($this->request->getPost('subject_setting_id'));
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);

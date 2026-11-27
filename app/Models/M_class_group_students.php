@@ -27,8 +27,9 @@ class M_class_group_students extends BaseModel
             , COALESCE(x5.birth_date, '') AS birth_date
             , x1.is_deleted
         ");
-        $builder->join('academic_years x2', 'x1.academic_year_id = x2.id', 'LEFT');
-        $builder->join('class_groups x3', 'x1.class_group_id = x3.id', 'LEFT');
+        $builder->join('class_group_settings x6', 'x1.class_group_setting_id = x6.id', 'LEFT');
+        $builder->join('academic_years x2', 'x6.academic_year_id = x2.id', 'LEFT');
+        $builder->join('class_groups x3', 'x6.class_group_id = x3.id', 'LEFT');
         $builder->join('majors x4', 'x3.major_id = x4.id', 'LEFT');
         $builder->join('users x5', 'x1.student_id = x5.id', 'LEFT');
         $builder->where('x5.is_student', 'true');

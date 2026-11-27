@@ -44,7 +44,7 @@ new GridBuilder( _grid , {
       { header:'Jam Mulai', renderer:'exam_start_time' },
       { header:'Jam Selesai', renderer:'exam_end_time' }
    ],
-   extra_params: { subject_setting_detail_id: <?=service('uri')->getSegment(4)?> },
+   extra_params: { subject_setting_detail_id: <?=_segment(4)?> },
    resize_column: 5
 });
 
@@ -56,7 +56,7 @@ new FormBuilder( _form , {
       { label:'Jam Mulai', name:'exam_start_time', type:'time' },
       { label:'Jam Selesai', name:'exam_end_time', type:'time' }
    ],
-   extra_params: { subject_setting_detail_id: <?=service('uri')->getSegment(4)?> }
+   extra_params: { subject_setting_detail_id: <?=_segment(4)?> }
 });
 
 function print_exam_attendances( id ) {

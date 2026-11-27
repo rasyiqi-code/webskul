@@ -29,19 +29,24 @@ class M_subject_teachers extends BaseModel
         return $data;
     }
 
-    public function save(array $courseClasses)
+    public function save($data = null): bool
     {
-        $counter = 0;
-        foreach ($courseClasses as $row) {
-            $dataset = [
-                'updated_by' => __session('user_id'),
-                'employee_id' => $row['employee_id']
-            ];
-            $query = $this->db->table($this->table)
-                ->where('id', $row['id'])
-                ->update($dataset);
-            if ($query) $counter++;
+        if (empty($data)) return false;
+        if (is_array($data) && isset($data[0]) && is_array($data[0])) {
+            $counter = 0;
+            foreach ($data as $row) {
+                if (!isset($row['id'])) continue;
+                $dataset = [
+                    'updated_by' => __session('user_id'),
+                    'employee_id' => $row['employee_id'] ?? null
+                ];
+                $query = $this->db->table($this->table)
+                    ->where('id', $row['id'])
+                    ->update($dataset);
+                if ($query) $counter++;
+            }
+            return $counter > 0;
         }
-        return $counter > 0;
+        return parent::save($data);
     }
 }

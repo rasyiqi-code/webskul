@@ -24,7 +24,7 @@ class Themes extends \App\Controllers\AdminController
     public function pagination()
     {
         if ($this->request->isAJAX()) {
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);
@@ -62,7 +62,7 @@ class Themes extends \App\Controllers\AdminController
     {
         return [
             'theme_name' => $this->request->getPost('theme_name'),
-            'theme_folder' => trim(strtolower($this->request->getPost('theme_folder'))),
+            'theme_folder' => trim(strtolower((string) $this->request->getPost('theme_folder'))),
             'theme_author' => $this->request->getPost('theme_author'),
             'is_active' => $this->request->getPost('is_active')
         ];

@@ -127,12 +127,12 @@ function get_post_comments() {
 	<!-- Form Komentar -->
 	<?php if (
 		(
-			$query->post_comment_status == 'open' &&
+			($query->comment_status ?? $query->post_comment_status ?? 'open') == 'open' &&
 			filter_var(__session((string) 'comment_registration'), FILTER_VALIDATE_BOOLEAN) &&
 			session('active')
 		) ||
 		(
-			$query->post_comment_status == 'open' &&
+			($query->comment_status ?? $query->post_comment_status ?? 'open') == 'open' &&
 			__session('discussion')['comment_registration'] == 'false'
 		)
 	) { ?>

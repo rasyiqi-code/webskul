@@ -13,7 +13,7 @@
 		absent: 'Alpa'
 	};
 	// Course Class ID
-	var course_class_id = '<?=service('uri')->getSegment(4)?>';
+	var course_class_id = '<?=_segment(4)?>';
 
 	$( document ).ready( function() {
 		// Select2

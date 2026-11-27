@@ -81,6 +81,14 @@ class M_helper extends BaseModel
     }
 
     /**
+     * Hapus data berdasarkan primary key id.
+     */
+    public function deleteData(int $id, string $table): bool
+    {
+        return $this->deletePermanently('id', [$id], $table);
+    }
+
+    /**
      * Soft delete — set is_deleted ke 'true'.
      */
     public function softDelete(array $ids, string $table): bool

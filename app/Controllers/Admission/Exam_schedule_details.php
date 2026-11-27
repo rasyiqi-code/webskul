@@ -16,7 +16,7 @@ class Exam_schedule_details extends AdminController
     {
         $subject_setting_detail_id = 0;
         try {
-            $subject_setting_detail_id = _toInteger(service('uri')->getSegment(4));
+            $subject_setting_detail_id = _toInteger(_segment(4));
         } catch (\Throwable $e) {
             $subject_setting_detail_id = 0;
         }
@@ -49,7 +49,7 @@ class Exam_schedule_details extends AdminController
     {
         if ($this->request->isAJAX()) {
             $subject_setting_detail_id = _toInteger($this->request->getPost('subject_setting_detail_id'));
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);
@@ -105,7 +105,7 @@ class Exam_schedule_details extends AdminController
 
     public function print_exam_attendances()
     {
-        $id = service('uri')->getSegment(4);
+        $id = _segment(4);
         if (!_isNaturalNumber($id)) throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         $header = model('App\Models\M_admission_exam_schedule_details')->get_title($id);
         $students = model('App\Models\M_admission_exam_attendances')->get_attendance_lists($id);

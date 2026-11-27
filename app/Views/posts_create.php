@@ -98,9 +98,9 @@
 					<div class="box-body">
 						<div class="form-group">
 							<?php
-							$post_categories = service('uri')->getSegment(3) ? explode(',', str_replace('+', '', $query->post_categories)) : [];
+							$post_categories = _segment(3) ? explode(',', str_replace('+', '', $query->post_categories)) : [];
 							foreach($option_categories->getResult() as $row) {
-								$checked = service('uri')->getSegment(3) ? (in_array($row->id, $post_categories) ? 'checked="checked"' : '') : '';
+								$checked = _segment(3) ? (in_array($row->id, $post_categories) ? 'checked="checked"' : '') : '';
 								echo '<div class="checkbox">';
 								echo '<label>';
 								echo '<input type="checkbox"'.$checked.' class="checkbox" name="category_name[]" value="'.$row->id.'">'.$row->category_name;

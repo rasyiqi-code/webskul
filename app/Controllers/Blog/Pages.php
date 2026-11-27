@@ -25,7 +25,7 @@ class Pages extends \App\Controllers\AdminController
     public function create()
     {
         helper('form');
-        $id = _toInteger(service('uri')->getSegment(4));
+        $id = _toInteger(_segment(4));
         $this->vars['query'] = _isNaturalNumber($id) ? model('App\Models\M_helper')->rowObject($this->pk, $id, $this->table) : false;
         $this->vars['title'] = _isNaturalNumber($id) ? 'Edit Halaman' : 'Tambah Halaman';
         $this->vars['blog'] = $this->vars['pages'] = true;
@@ -37,7 +37,7 @@ class Pages extends \App\Controllers\AdminController
     public function pagination()
     {
         if ($this->request->isAJAX()) {
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);
@@ -54,7 +54,7 @@ class Pages extends \App\Controllers\AdminController
     public function save()
     {
         if ($this->request->isAJAX()) {
-            $id = _toInteger(service('uri')->getSegment(4));
+            $id = _toInteger(_segment(4));
             if ($this->validation()) {
                 $dataset = $this->dataset();
                 if (_isNaturalNumber($id)) unset($dataset['post_author']);
@@ -96,7 +96,7 @@ class Pages extends \App\Controllers\AdminController
             'post_type' => 'page',
             'post_status' => $this->request->getPost('post_status'),
             'post_visibility' => $this->request->getPost('post_visibility'),
-            'post_comment_status' => $this->request->getPost('post_comment_status'),
+            'comment_status' => $this->request->getPost('post_comment_status') ?? 'open',
             'post_slug' => slugify($this->request->getPost('post_title'))
         ];
     }

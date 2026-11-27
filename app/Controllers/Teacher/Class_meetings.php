@@ -18,7 +18,7 @@ class Class_meetings extends AdminController
         if ($employment_type !== null && strpos(strtolower($employment_type), 'guru') === false) {
             return redirect()->to(base_url('dashboard'));
         }
-        $id = _toInteger(service('uri')->getSegment(4));
+        $id = _toInteger(_segment(4));
         $query = model('App\Models\M_helper')->rowObject('id', $id, 'course_classes');
         if (is_object($query) &&
             session('current_academic_year_id') !== null &&
@@ -108,8 +108,8 @@ class Class_meetings extends AdminController
 
     public function print_meeting_attendance()
     {
-        $course_class_id = service('uri')->getSegment(4);
-        $date = service('uri')->getSegment(5);
+        $course_class_id = _segment(4);
+        $date = _segment(5);
         if (_isNaturalNumber($course_class_id) && _isValidDate($date)) {
             $class_meeting = model('App\Models\M_class_meetings')->get_class_meetings($course_class_id, $date);
             $params['date'] = indo_date($class_meeting->date);

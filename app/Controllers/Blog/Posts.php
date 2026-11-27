@@ -32,7 +32,7 @@ class Posts extends \App\Controllers\AdminController
     {
         helper('form');
         $this->vars['query'] = false;
-        $id = _toInteger(service('uri')->getSegment(4));
+        $id = _toInteger(_segment(4));
         if (_isNaturalNumber($id)) {
             $this->vars['query'] = model('App\Models\M_helper')->rowObject($this->pk, $id, $this->table);
             $post_image = 'media_library/posts/medium/' . $this->vars['query']->post_image;
@@ -49,7 +49,7 @@ class Posts extends \App\Controllers\AdminController
     public function pagination()
     {
         if ($this->request->isAJAX()) {
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);
@@ -66,7 +66,7 @@ class Posts extends \App\Controllers\AdminController
     public function save()
     {
         if ($this->request->isAJAX()) {
-            $id = _toInteger(service('uri')->getSegment(4));
+            $id = _toInteger(_segment(4));
             if ($this->validation()) {
                 $dataset = $this->dataset();
                 $error_message = '';
@@ -128,9 +128,9 @@ class Posts extends \App\Controllers\AdminController
             'post_type' => 'post',
             'post_status' => $this->request->getPost('post_status'),
             'post_visibility' => $this->request->getPost('post_visibility'),
-            'post_comment_status' => $this->request->getPost('post_comment_status'),
+            'comment_status' => $this->request->getPost('post_comment_status') ?? 'open',
             'post_slug' => slugify($this->request->getPost('post_title')),
-            'post_tags' => trim($this->request->getPost('post_tags'))
+            'post_tags' => trim((string) $this->request->getPost('post_tags'))
         ];
     }
 

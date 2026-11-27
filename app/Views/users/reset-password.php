@@ -44,7 +44,7 @@
    <?=link_tag('assets/css/login.style.css');?>
    <script type="text/javascript">
    const _BASE_URL = '<?=base_url();?>';
-   const _FORGOT_PASSWORD_KEY = '<?=service('uri')->getSegment(2)?>';
+   const _FORGOT_PASSWORD_KEY = '<?=_segment(2)?>';
    </script>
    <script src="<?=base_url('assets/js/login.min.js');?>"></script>
    <script type="text/javascript">

@@ -29,7 +29,7 @@ class Registrants extends AdminController
     public function pagination()
     {
         if ($this->request->isAJAX()) {
-            $keyword = trim($this->request->getPost('keyword'));
+            $keyword = trim((string) $this->request->getPost('keyword'));
             $page_number = _toInteger($this->request->getPost('page_number'));
             $limit = _toInteger($this->request->getPost('per_page'));
             $offset = ($page_number * $limit);
@@ -170,7 +170,7 @@ class Registrants extends AdminController
 
     public function print_admission_form()
     {
-        $id = service('uri')->getSegment(4);
+        $id = _segment(4);
         if (!_isNaturalNumber($id)) throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         $query = model('App\Models\M_helper')->rowObject($this->pk, $id, $this->table);
         if (!is_object($query)) throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
@@ -193,7 +193,7 @@ class Registrants extends AdminController
 
     public function profile()
     {
-        $id = _toInteger(service('uri')->getSegment(4));
+        $id = _toInteger(_segment(4));
         if (_isNaturalNumber($id)) {
             $data['student'] = model('App\Models\M_students')->profile($id);
             $data['subjects'] = model('App\Models\M_verification_subject_scores')->student_subject_scores($id);

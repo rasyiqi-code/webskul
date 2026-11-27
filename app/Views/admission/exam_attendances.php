@@ -10,7 +10,7 @@ $(document).ready(function() {
 	getAttendancesList();
 });
 
-var exam_schedule_id = '<?=service('uri')->getSegment(4)?>';
+var exam_schedule_id = '<?=_segment(4)?>';
 
 // Chek / unchek All Checkbox
 function check_all(checked, el) {
@@ -49,7 +49,7 @@ function getProspectiveStudent() {
 
 function getAttendancesList() {
 	_H.Loading( true );
-	var exam_schedule_id = '<?=service('uri')->getSegment(4)?>';
+	var exam_schedule_id = '<?=_segment(4)?>';
 	$.post(_BASE_URL + '/admission/exam_attendances/get_attendance_lists', {'exam_schedule_id':exam_schedule_id}, function(response) {
 		var res = _H.StrToObject( response );
 		var students = res.students;

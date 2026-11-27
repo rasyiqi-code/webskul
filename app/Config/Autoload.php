@@ -88,5 +88,16 @@ class Autoload extends AutoloadConfig
      *
      * @var list<string>
      */
-    public $helpers = [];
+    public $helpers = [
+        'url',
+        'html',
+        'form',
+        'core',
+        'datasource',
+        'recaptcha',
+        'setting',
+        'text',
+        'blog',
+        'ci3',
+    ];
 }

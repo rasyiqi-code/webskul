@@ -33,7 +33,7 @@ function import_students() {
 			<li>Copy data yang sudah diketik tersebut tanpa judul kolom <strong>(Point 2)</strong> kemudian paste didalam form textarea dibawah.</li>
 			<li>Kolom <strong>JENIS KELAMIN</strong> diisi huruf <strong>"L"</strong> jika Laki-laki dan <strong>"P"</strong> jika Perempuan.</li>
 			<li>Kolom <strong>TANGGAL LAHIR</strong> diisi dengan format <strong>"YYYY-MM-DD"</strong>. Contoh :  <strong>1991-03-15</strong></li>
-			<li>Peserta Didik yang diimport akan otomatis statusnya menjadi <strong>"Aktif"</strong>. Pastikan Data Induk Status Peserta Didik <strong>"Aktif"</strong> tersedia. Klik <a href="<?=site_url('reference/student_status')?>"> disini</a> untuk melihat <strong>Daftar Status Peserta Didik</strong></li>
+			<li>Peserta Didik yang diimport akan otomatis statusnya menjadi <strong>"Aktif"</strong>. Pastikan Data Induk Status Peserta Didik <strong>"Aktif"</strong> tersedia. Klik <a href="<?=site_url('academic/student_status')?>"> disini</a> untuk melihat <strong>Daftar Status Peserta Didik</strong></li>
 		</ol>
 	</div>
 	<div class="box">

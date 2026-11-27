@@ -18,7 +18,7 @@ class Reset_password extends BaseController
 
     public function index()
     {
-        $forgot_password_key = service('uri')->getSegment(2);
+        $forgot_password_key = _segment(2);
         $is_exists = model('App\Models\M_helper')->isExists('forgot_password_key', $forgot_password_key, 'users');
         if ($is_exists) {
             return view('users/reset-password', $this->vars ?? []);
@@ -30,7 +30,7 @@ class Reset_password extends BaseController
     {
         if ($this->request->isAJAX()) {
             if ($this->validation()) {
-                $forgot_password_key = service('uri')->getSegment(2);
+                $forgot_password_key = _segment(2);
                 $query = model('App\Models\M_helper')->rowObject('forgot_password_key', $forgot_password_key, 'users');
                 if (is_object($query)) {
                     $request_date = new \DateTime($query->forgot_password_request_date);

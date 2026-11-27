@@ -14,7 +14,7 @@ class Exam_card extends AdminController
 
     public function pdf()
     {
-        $id = service('uri')->getSegment(4);
+        $id = _segment(4);
         if (!_isNaturalNumber($id)) throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         $query = model('App\Models\M_helper')->rowObject('id', $id, 'users');
         if (!is_object($query)) throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();

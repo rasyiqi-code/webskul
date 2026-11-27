@@ -11,7 +11,7 @@ class Download extends PublicController
 
     public function index($slug = null)
     {
-        $slug = $slug ?: service('uri')->getSegment(2);
+        $slug = $slug ?: _segment(2);
         if (!alpha_dash($slug)) {
             throw PageNotFoundException::forPageNotFound();
         }

@@ -39,7 +39,7 @@
                <div class="tab-pane active" id="tab_1">
                   <form class="form-horizontal">
                      <div class="box-body">
-                        <?php if (service('uri')->getSegment(1) == 'admission') { ?>
+                        <?php if (_segment(1) == 'admission') { ?>
                            <div class="form-group">
                               <label class="col-sm-4 control-label">Nomor Pendaftaran</label>
                               <div class="col-sm-8">
@@ -135,7 +135,7 @@
                            </div>
                         </div>
 
-                        <?php if (service('uri')->getSegment(2) == 'alumni') { ?>
+                        <?php if (_segment(2) == 'alumni') { ?>
                            <div class="form-group">
                               <label class="col-sm-4 control-label">Tanggal Masuk</label>
                               <div class="col-sm-8">

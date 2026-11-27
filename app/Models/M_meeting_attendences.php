@@ -133,4 +133,86 @@ class M_meeting_attendences extends BaseModel
             ->get()
             ->getResult();
     }
+
+    public function getSemesterAttendanceReport(int $academicYearId, string $semester, int $classGroupId)
+    {
+        return $this->db->table($this->table . ' x1')
+            ->select("
+                x4.id AS student_id,
+                x4.nis,
+                x4.full_name,
+                IF(x4.gender = 'M', 'L', 'P') AS gender,
+                CASE
+                    WHEN x1.presence IN ('present', 'H') THEN 'H'
+                    WHEN x1.presence IN ('sick', 'S') THEN 'S'
+                    WHEN x1.presence IN ('permit', 'I') THEN 'I'
+                    WHEN x1.presence IN ('absent', 'A') THEN 'A'
+                    ELSE 'NA'
+                END AS presence
+            ")
+            ->join('class_meetings x2', 'x1.class_meeting_id = x2.id', 'LEFT')
+            ->join('course_classes x3', 'x2.course_class_id = x3.id', 'LEFT')
+            ->join('users x4', 'x1.student_id = x4.id', 'LEFT')
+            ->where('x3.academic_year_id', $academicYearId)
+            ->where('x3.semester', $semester)
+            ->where('x3.class_group_id', $classGroupId)
+            ->where('x1.is_deleted', 'false')
+            ->where('x2.is_deleted', 'false')
+            ->orderBy('x4.full_name', 'ASC')
+            ->get()
+            ->getResult();
+    }
+
+    public function get_meeting_attendance_summary_report(int $courseClassId, string $startDate, string $endDate)
+    {
+        return $this->db->table('class_meetings x1')
+            ->select("
+                x1.id,
+                COALESCE(x1.date, x1.meeting_date) AS date,
+                x1.start_time,
+                x1.end_time,
+                x1.discussion,
+                COUNT(CASE WHEN x2.presence IN ('present', 'H') THEN 1 END) AS H,
+                COUNT(CASE WHEN x2.presence IN ('sick', 'S') THEN 1 END) AS S,
+                COUNT(CASE WHEN x2.presence IN ('permit', 'I') THEN 1 END) AS I,
+                COUNT(CASE WHEN x2.presence IN ('absent', 'A') THEN 1 END) AS A,
+                COUNT(x2.id) AS total
+            ")
+            ->join('meeting_attendences x2', 'x1.id = x2.class_meeting_id AND x2.is_deleted = "false"', 'LEFT')
+            ->where('x1.course_class_id', $courseClassId)
+            ->where('COALESCE(x1.date, x1.meeting_date) >=', $startDate)
+            ->where('COALESCE(x1.date, x1.meeting_date) <=', $endDate)
+            ->where('x1.is_deleted', 'false')
+            ->groupBy('x1.id')
+            ->orderBy('COALESCE(x1.date, x1.meeting_date)', 'ASC')
+            ->get()
+            ->getResult();
+    }
+
+    public function get_meeting_attendance_detail_report(int $courseClassId, string $startDate, string $endDate)
+    {
+        return $this->db->table($this->table . ' x1')
+            ->select("
+                x3.nis,
+                x3.full_name,
+                COALESCE(x2.date, x2.meeting_date) AS date,
+                CASE
+                    WHEN x1.presence IN ('present', 'H') THEN 'H'
+                    WHEN x1.presence IN ('sick', 'S') THEN 'S'
+                    WHEN x1.presence IN ('permit', 'I') THEN 'I'
+                    WHEN x1.presence IN ('absent', 'A') THEN 'A'
+                    ELSE 'NA'
+                END AS presence
+            ")
+            ->join('class_meetings x2', 'x1.class_meeting_id = x2.id', 'LEFT')
+            ->join('users x3', 'x1.student_id = x3.id', 'LEFT')
+            ->where('x2.course_class_id', $courseClassId)
+            ->where('COALESCE(x2.date, x2.meeting_date) >=', $startDate)
+            ->where('COALESCE(x2.date, x2.meeting_date) <=', $endDate)
+            ->where('x1.is_deleted', 'false')
+            ->where('x2.is_deleted', 'false')
+            ->orderBy('x3.full_name', 'ASC')
+            ->get()
+            ->getResult();
+    }
 }
