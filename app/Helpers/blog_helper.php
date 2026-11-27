@@ -3,6 +3,10 @@
 if (!function_exists('theme_folder')) {
     function theme_folder() {
         $theme = session('theme');
+        if (empty($theme)) {
+            $theme = model('App\Models\M_themes')->getActiveTheme();
+            session()->set('theme', $theme);
+        }
         return $theme ?: '1';
     }
 }

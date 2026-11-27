@@ -49,10 +49,12 @@ class Themes extends \App\Controllers\AdminController
                 $this->vars['message'] = $query ? 'Data Anda berhasil disimpan.' : 'Terjadi kesalahan dalam menyimpan data';
                 if ($this->vars['status'] == 'success' && $dataset['is_active'] == 'true') {
                     $this->m_themes->deactivate_themes($id);
+                    session()->set('theme', $dataset['theme_folder']);
                 }
             } else {
                 $this->vars['status'] = 'error';
-                $this->vars['message'] = $this->validation->getErrors();
+                $errors = $this->validation->getErrors();
+                $this->vars['message'] = is_array($errors) ? implode('<br>', $errors) : (string) $errors;
             }
             return $this->response->setContentType('application/json')->setJSON($this->vars);
         }

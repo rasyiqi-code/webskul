@@ -25,8 +25,9 @@ class M_photos extends BaseModel
 
     public function deletePermanently(int $id)
     {
-        $this->db->transBegin();
+        $this->db->transStart();
         $this->db->table($this->table)->where($this->primaryKey, $id)->delete();
+        $this->db->transComplete();
         return $this->db->transStatus();
     }
 

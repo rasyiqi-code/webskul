@@ -60,7 +60,7 @@ class M_student_groups extends BaseModel
             ->getRow();
         if ($query) $classGroupSettingId = $query->class_group_setting_id;
         if ($classGroupSettingId > 0) {
-            $this->db->transBegin();
+            $this->db->transStart();
             if (filter_var($dataset['is_class_manager'], FILTER_VALIDATE_BOOLEAN)) {
                 $this->db->table($this->table)
                     ->where('class_group_setting_id', $classGroupSettingId)
@@ -69,6 +69,7 @@ class M_student_groups extends BaseModel
             $this->db->table($this->table)
                 ->where($this->primaryKey, $id)
                 ->update($dataset);
+            $this->db->transComplete();
             return $this->db->transStatus();
         }
         return false;

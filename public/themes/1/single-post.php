@@ -10,7 +10,7 @@ function get_post_comments() {
 	page++;
 	var data = {
 		page_number: page,
-		comment_post_id: '<?=service('uri')->getSegment(2)?>'
+		comment_post_id: '<?=_segment(2)?>'
 	};
 	if ( page <= parseInt(total_page) ) {
 		$.post( _BASE_URL + 'public/post_comments/get_post_comments', data, function( response ) {
@@ -19,10 +19,10 @@ function get_post_comments() {
 			var str = '';
 			for (var z in rows) {
 				var row = rows[ z ];
-				str += '<div class="comment-item bg-white rounded-custom border p-3 mb-3 shadow-sm-custom post-comments">';
+				str += '<div class="comment-item bg-white rounded-xl border p-4 mb-3 shadow-sm-custom post-comments">';
 				str += '<div class="d-flex justify-content-between align-items-center mb-2">';
 				str += '<div class="d-flex align-items-center">';
-				str += '<div class="comment-avatar mr-2"><i class="fa fa-user-circle-o fa-2x text-primary"></i></div>';
+				str += '<div class="comment-avatar mr-3"><i class="fa fa-user-circle fa-2x text-primary"></i></div>';
 				str += '<strong class="text-dark">' + row.comment_author + '</strong>';
 				str += '</div>';
 				str += '<small class="text-muted"><i class="fa fa-clock-o mr-1"></i>' + row.created_at.substr(8, 2) + '/' + row.created_at.substr(5, 2) + '/' + row.created_at.substr(0, 4) + ' ' + row.created_at.substr(11, 5) + '</small>';
@@ -38,55 +38,81 @@ function get_post_comments() {
 		});
 	}
 }
+
+function copyPostLink() {
+	navigator.clipboard.writeText(window.location.href).then(function() {
+		toastr.success('Tautan artikel berhasil disalin ke clipboard!', 'Tersalin');
+	});
+}
 </script>
 
-<!-- CONTENT -->
-<div class="col-lg-8 col-md-7 col-sm-12">
-	<!-- Detail Artikel Utama -->
-	<article class="article-detail-card bg-white rounded-custom shadow-sm-custom border overflow-hidden mb-4">
-		<?php if ($post_type == 'post' && file_exists('./media_library/posts/large/'.$query->post_image)) { ?>
-			<div class="article-hero-image-wrapper">
-				<img src="<?=base_url('media_library/posts/large/'.$query->post_image)?>" class="img-fluid w-100 article-hero-img" alt="<?=$query->post_title?>">
+<!-- ARTICLE CONTENT -->
+<div class="col-lg-8 col-md-7 col-12 mb-4 mb-md-0">
+	<!-- Main Article Card -->
+	<article class="article-detail-card bg-white rounded-xl shadow-sm-custom border overflow-hidden mb-4">
+		<?php if ($post_type == 'post' && !empty($query->post_image) && file_exists('./media_library/posts/large/'.$query->post_image)) { ?>
+			<div class="article-hero-media position-relative">
+				<img src="<?=base_url('media_library/posts/large/'.$query->post_image)?>" class="img-fluid w-100 article-hero-img" alt="<?=$query->post_title?>" loading="lazy">
 			</div>
 		<?php } ?>
 		
-		<div class="article-detail-body p-4 p-md-5">
-			<div class="article-meta-modern d-flex flex-wrap align-items-center text-muted small mb-3">
-				<span class="mr-3 mb-2"><i class="fa fa-calendar-check-o text-primary mr-1"></i> <?=indo_date(date('Y-m-d', strtotime($query->created_at)))?></span>
-				<span class="mr-3 mb-2"><i class="fa fa-user text-primary mr-1"></i> Oleh: <strong><?=$post_author?></strong></span>
-				<span class="mb-2"><i class="fa fa-eye text-primary mr-1"></i> Dilihat <strong><?=$post_counter?></strong> kali</span>
+		<div class="article-detail-body p-4 p-lg-5">
+			<!-- Meta Pills -->
+			<div class="article-meta-row d-flex flex-wrap align-items-center text-muted small mb-3">
+				<span class="meta-pill mr-3 mb-2">
+					<i class="fa fa-calendar-check-o text-primary mr-1"></i> <?=indo_date(date('Y-m-d', strtotime($query->created_at)))?>
+				</span>
+				<span class="meta-pill mr-3 mb-2">
+					<i class="fa fa-user-circle-o text-primary mr-1"></i> Penulis: <strong class="text-dark"><?=$post_author?></strong>
+				</span>
+				<span class="meta-pill mb-2">
+					<i class="fa fa-eye text-primary mr-1"></i> Dilihat <strong><?=$post_counter?></strong> kali
+				</span>
 			</div>
 
+			<!-- Main Article Title -->
 			<h1 class="article-main-title font-weight-bold text-dark mb-4">
 				<?=$query->post_title?>
 			</h1>
 
-			<div class="article-rich-content text-justify">
+			<!-- Rich Content -->
+			<div class="article-rich-content text-justify mb-5">
 				<?=$query->post_content?>
 			</div>
 
-			<!-- Share Buttons -->
-			<div class="article-share-bar mt-5 pt-4 border-top d-flex flex-wrap align-items-center justify-content-between">
-				<span class="font-weight-bold text-dark small mb-2 mb-md-0"><i class="fa fa-share-alt mr-2 text-primary"></i> Bagikan Artikel:</span>
-				<div class="share-buttons-group">
-					<a href="https://www.facebook.com/sharer/sharer.php?u=<?=current_url()?>" target="_blank" class="btn btn-sm btn-outline-primary-custom mr-1"><i class="fa fa-facebook"></i> Facebook</a>
-					<a href="https://twitter.com/intent/tweet?url=<?=current_url()?>&text=<?=urlencode($query->post_title)?>" target="_blank" class="btn btn-sm btn-outline-primary-custom mr-1"><i class="fa fa-twitter"></i> Twitter</a>
-					<a href="https://api.whatsapp.com/send?text=<?=urlencode($query->post_title.' - '.current_url())?>" target="_blank" class="btn btn-sm btn-outline-primary-custom"><i class="fa fa-whatsapp"></i> WhatsApp</a>
+			<!-- Share & Action Bar -->
+			<div class="article-share-bar p-3 rounded-lg bg-surface-subtle d-flex flex-column flex-sm-row justify-content-between align-items-center border">
+				<span class="font-weight-semibold text-dark small mb-2 mb-sm-0">
+					<i class="fa fa-share-alt mr-2 text-primary"></i> Bagikan Informasi Ini:
+				</span>
+				<div class="share-buttons-group d-flex gap-2">
+					<a href="https://api.whatsapp.com/send?text=<?=urlencode($query->post_title.' - '.current_url())?>" target="_blank" class="btn-share-icon btn-share-wa" title="Bagikan ke WhatsApp">
+						<i class="fa fa-whatsapp"></i>
+					</a>
+					<a href="https://www.facebook.com/sharer/sharer.php?u=<?=current_url()?>" target="_blank" class="btn-share-icon btn-share-fb" title="Bagikan ke Facebook">
+						<i class="fa fa-facebook"></i>
+					</a>
+					<a href="https://twitter.com/intent/tweet?url=<?=current_url()?>&text=<?=urlencode($query->post_title)?>" target="_blank" class="btn-share-icon btn-share-tw" title="Bagikan ke Twitter/X">
+						<i class="fa fa-twitter"></i>
+					</a>
+					<button type="button" onclick="copyPostLink();" class="btn-share-icon btn-share-copy" title="Salin Tautan">
+						<i class="fa fa-link"></i>
+					</button>
 				</div>
 			</div>
 		</div>
 	</article>
 
-	<!-- Bagian Komentar -->
+	<!-- Comments List -->
 	<?php if ($post_comments->getNumRows() > 0) { ?>
-		<div class="article-comments-section mb-4">
-			<h5 class="section-title-modern mb-3 font-weight-bold">
-				<i class="fa fa-comments text-primary mr-2"></i> Komentar Pengunjung (<?=$post_comments->getNumRows()?>)
+		<section class="article-comments-section mb-4">
+			<h5 class="section-subheading-modern mb-3 font-weight-bold">
+				<i class="fa fa-comments text-primary mr-2"></i> Tanggapan Pengunjung (<?=$post_comments->getNumRows()?>)
 			</h5>
 			
 			<div class="comments-list">
 				<?php foreach($post_comments->getResult() as $row) { ?>
-					<div class="comment-item bg-white rounded-custom border p-3 mb-3 shadow-sm-custom post-comments">
+					<div class="comment-item bg-white rounded-xl border p-4 mb-3 shadow-sm-custom post-comments">
 						<div class="d-flex justify-content-between align-items-center mb-2">
 							<div class="d-flex align-items-center">
 								<div class="comment-avatar mr-2"><i class="fa fa-user-circle text-primary" style="font-size: 28px;"></i></div>
@@ -100,12 +126,12 @@ function get_post_comments() {
 					</div>
 					
 					<?php if (! empty($row->comment_reply)) { ?>
-						<div class="comment-reply-item bg-light-modern rounded-custom border p-3 mb-3 ml-4 ml-md-5 shadow-sm-custom">
+						<div class="comment-reply-item bg-surface-subtle rounded-xl border p-4 mb-3 ml-4 ml-md-5 shadow-sm-custom">
 							<div class="d-flex justify-content-between align-items-center mb-2">
 								<div class="d-flex align-items-center">
 									<i class="fa fa-shield text-accent mr-2" style="font-size: 20px;"></i>
-									<strong class="text-dark">Administrator</strong>
-									<span class="badge badge-accent ml-2">Official</span>
+									<strong class="text-dark">Administrator Sekolah</strong>
+									<span class="badge badge-accent-pill ml-2">Resmi</span>
 								</div>
 							</div>
 							<div class="comment-body text-muted small pl-4 ml-2 border-left">
@@ -121,7 +147,7 @@ function get_post_comments() {
 					<i class="fa fa-refresh mr-1"></i> Tampilkan Komentar Lainnya
 				</button>
 			</div>
-		</div>
+		</section>
 	<?php } ?>
 
 	<!-- Form Komentar -->
@@ -136,35 +162,35 @@ function get_post_comments() {
 			__session('discussion')['comment_registration'] == 'false'
 		)
 	) { ?>
-		<div class="comment-form-section bg-white rounded-custom shadow-sm-custom border p-4 mb-4">
-			<h5 class="font-weight-bold text-dark mb-3">
+		<section class="comment-form-section bg-white rounded-xl shadow-sm-custom border p-4 p-md-5 mb-4">
+			<h5 class="font-weight-bold text-dark mb-2">
 				<i class="fa fa-pencil-square-o text-primary mr-2"></i> Tinggalkan Komentar
 			</h5>
-			<p class="small text-muted mb-4">Alamat email Anda tidak akan dipublikasikan. Ruas yang wajib ditandai <span class="text-danger">*</span></p>
+			<p class="small text-muted mb-4">Alamat email Anda aman dan tidak akan dipublikasikan. Ruas wajib ditandai <span class="text-danger">*</span></p>
 			
-			<form>
+			<form id="commentForm">
 				<div class="form-group row">
-					<label for="comment_author" class="col-sm-3 col-form-label font-weight-bold small">Nama Lengkap <span class="text-danger">*</span></label>
+					<label for="comment_author" class="col-sm-3 col-form-label font-weight-semibold small">Nama Lengkap <span class="text-danger">*</span></label>
 					<div class="col-sm-9">
-						<input type="text" class="form-control rounded-custom border" id="comment_author" name="comment_author" placeholder="Nama Anda...">
+						<input type="text" class="form-control rounded-lg" id="comment_author" name="comment_author" placeholder="Ketik nama Anda..." required>
 					</div>
 				</div>
 				<div class="form-group row">
-					<label for="comment_email" class="col-sm-3 col-form-label font-weight-bold small">Alamat Email <span class="text-danger">*</span></label>
+					<label for="comment_email" class="col-sm-3 col-form-label font-weight-semibold small">Alamat Email <span class="text-danger">*</span></label>
 					<div class="col-sm-9">
-						<input type="email" class="form-control rounded-custom border" id="comment_email" name="comment_email" placeholder="email@domain.com">
+						<input type="email" class="form-control rounded-lg" id="comment_email" name="comment_email" placeholder="nama@email.com" required>
 					</div>
 				</div>
 				<div class="form-group row">
-					<label for="comment_url" class="col-sm-3 col-form-label font-weight-bold small">Website/URL</label>
+					<label for="comment_url" class="col-sm-3 col-form-label font-weight-semibold small">Website / URL</label>
 					<div class="col-sm-9">
-						<input type="url" class="form-control rounded-custom border" id="comment_url" name="comment_url" placeholder="https://...">
+						<input type="url" class="form-control rounded-lg" id="comment_url" name="comment_url" placeholder="https://...">
 					</div>
 				</div>
 				<div class="form-group row">
-					<label for="comment_content" class="col-sm-3 col-form-label font-weight-bold small">Komentar <span class="text-danger">*</span></label>
+					<label for="comment_content" class="col-sm-3 col-form-label font-weight-semibold small">Pesan Komentar <span class="text-danger">*</span></label>
 					<div class="col-sm-9">
-						<textarea name="comment_content" class="form-control rounded-custom border" id="comment_content" rows="4" placeholder="Tuliskan komentar atau pertanyaan Anda..."></textarea>
+						<textarea name="comment_content" class="form-control rounded-lg" id="comment_content" rows="4" placeholder="Tuliskan pendapat atau pertanyaan Anda..." required></textarea>
 					</div>
 				</div>
 				<?php if (NULL !== __session('general')['recaptcha_status'] && __session('general')['recaptcha_status'] == 'enable') { ?>
@@ -172,46 +198,48 @@ function get_post_comments() {
 				<?php } ?>
 				<div class="form-group row mb-0">
 					<div class="offset-sm-3 col-sm-9">
-						<input type="hidden" name="comment_post_id" id="comment_post_id" value="<?=service('uri')->getSegment(2)?>">
-						<button type="button" onclick="post_comments(); return false;" class="btn btn-primary-gradient px-4">
+						<input type="hidden" name="comment_post_id" id="comment_post_id" value="<?=_segment(2)?>">
+						<button type="button" onclick="post_comments(); return false;" class="btn btn-primary-gradient px-4 py-2 font-weight-semibold">
 							<i class="fa fa-paper-plane mr-2"></i> Kirim Komentar
 						</button>
 					</div>
 				</div>
 			</form>
-		</div>
+		</section>
 	<?php } ?>
 
-	<!-- Artikel / Halaman Terkait -->
+	<!-- Related Posts / Pages -->
 	<?php 
-	$relatedQuery = $post_type == 'post' ? get_related_posts($query->post_categories, _toInteger(service('uri')->getSegment(2))) : get_another_pages(_toInteger(service('uri')->getSegment(2)), 5); 
+	$relatedQuery = $post_type == 'post' ? get_related_posts($query->post_categories, _toInteger(_segment(2))) : get_another_pages(_toInteger(_segment(2)), 4); 
 	if ($relatedQuery && $relatedQuery->getNumRows() > 0) { 
 	?>
-		<div class="related-posts-section mb-4">
-			<h5 class="section-title-modern mb-3 font-weight-bold">
+		<section class="related-posts-section mb-4">
+			<h5 class="section-subheading-modern mb-3 font-weight-bold">
 				<i class="fa fa-bookmark text-primary mr-2"></i> <?=$post_type == 'post' ? 'Tulisan Terkait':'Halaman Lainnya'?>
 			</h5>
 			<div class="row">
 				<?php foreach($relatedQuery->getResult() as $row) { ?>
 					<div class="col-md-6 mb-3">
-						<div class="card-related h-100 bg-white rounded-custom border p-3 shadow-sm-custom transition-all">
+						<div class="card-related h-100 bg-white rounded-xl border p-4 shadow-sm-custom d-flex flex-column transition-all">
 							<h6 class="font-weight-bold mb-2 line-clamp-2">
-								<a href="<?=site_url('read/'.$row->id.'/'.$row->post_slug)?>" class="text-dark hover-primary">
+								<a href="<?=site_url('read/'.$row->id.'/'.$row->post_slug)?>" class="text-dark hover-primary text-decoration-none">
 									<?=$row->post_title?>
 								</a>
 							</h6>
-							<p class="text-muted small mb-2 line-clamp-2">
-								<?=substr(strip_tags($row->post_content), 0, 110)?>...
+							<p class="text-muted small mb-3 flex-grow-1 line-clamp-2">
+								<?=substr(strip_tags($row->post_content), 0, 100)?>...
 							</p>
-							<div class="d-flex justify-content-between align-items-center text-muted small mt-auto">
+							<div class="d-flex justify-content-between align-items-center text-muted small pt-2 border-top">
 								<span><i class="fa fa-calendar-o mr-1"></i> <?=date('d/m/Y', strtotime($row->created_at))?></span>
-								<a href="<?=site_url('read/'.$row->id.'/'.$row->post_slug)?>" class="text-primary font-weight-bold">Baca <i class="fa fa-arrow-right ml-1"></i></a>
+								<a href="<?=site_url('read/'.$row->id.'/'.$row->post_slug)?>" class="text-primary font-weight-semibold">
+									Baca <i class="fa fa-arrow-right ml-1"></i>
+								</a>
 							</div>
 						</div>
 					</div>
 				<?php } ?>
 			</div>
-		</div>
+		</section>
 	<?php } ?>
 
 </div>

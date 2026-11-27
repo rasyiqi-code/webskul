@@ -26,8 +26,9 @@ class M_helper extends BaseModel
         if ($db->fieldExists('created_by', $table) && !isset($dataset['created_by'])) {
             $dataset['created_by'] = session('user_id');
         }
-        $db->transBegin();
+        $db->transStart();
         $db->table($table)->insert($dataset);
+        $db->transComplete();
 
         return $db->transStatus();
     }
@@ -41,8 +42,9 @@ class M_helper extends BaseModel
         if ($db->fieldExists('updated_by', $table) && !isset($dataset['updated_by'])) {
             $dataset['updated_by'] = session('user_id');
         }
-        $db->transBegin();
+        $db->transStart();
         $db->table($table)->where('id', $id)->update($dataset);
+        $db->transComplete();
 
         return $db->transStatus();
     }
@@ -57,13 +59,14 @@ class M_helper extends BaseModel
         if ($db->fieldExists($field, $table) && !isset($dataset[$field])) {
             $dataset[$field] = session('user_id');
         }
-        $db->transBegin();
+        $db->transStart();
 
         if (_isNaturalNumber($id)) {
             $db->table($table)->where('id', $id)->update($dataset);
         } else {
             $db->table($table)->insert($dataset);
         }
+        $db->transComplete();
 
         return $db->transStatus();
     }
@@ -74,8 +77,9 @@ class M_helper extends BaseModel
     public function deletePermanently(string $key, array $value, string $table): bool
     {
         $db = db_connect();
-        $db->transBegin();
+        $db->transStart();
         $db->table($table)->whereIn($key, $value)->delete();
+        $db->transComplete();
 
         return $db->transStatus();
     }
@@ -101,8 +105,9 @@ class M_helper extends BaseModel
         if ($db->fieldExists('deleted_at', $table)) {
             $update['deleted_at'] = date('Y-m-d H:i:s');
         }
-        $db->transBegin();
+        $db->transStart();
         $db->table($table)->whereIn('id', $ids)->update($update);
+        $db->transComplete();
 
         return $db->transStatus();
     }
@@ -113,8 +118,9 @@ class M_helper extends BaseModel
     public function truncateTable(string $table): bool
     {
         $db = db_connect();
-        $db->transBegin();
+        $db->transStart();
         $db->table($table)->truncate();
+        $db->transComplete();
 
         return $db->transStatus();
     }
@@ -132,8 +138,9 @@ class M_helper extends BaseModel
         if ($db->fieldExists('restored_at', $table)) {
             $update['restored_at'] = date('Y-m-d H:i:s');
         }
-        $db->transBegin();
+        $db->transStart();
         $db->table($table)->whereIn('id', $ids)->update($update);
+        $db->transComplete();
 
         return $db->transStatus();
     }

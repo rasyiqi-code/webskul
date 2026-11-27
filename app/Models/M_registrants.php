@@ -20,7 +20,7 @@ class M_registrants extends BaseModel
 
     public function saveRegistrationForm(array $dataset, array $subjectScores)
     {
-        $this->db->transBegin();
+        $this->db->transStart();
         $this->db->table($this->table)->insert($dataset);
         $studentId = $this->db->insertID();
         $this->db->table($this->table)
@@ -41,6 +41,7 @@ class M_registrants extends BaseModel
                 ]);
             }
         }
+        $this->db->transComplete();
         return $this->db->transStatus();
     }
 

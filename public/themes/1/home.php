@@ -1,43 +1,58 @@
 <?php
 /**
- * Template Halaman Utama (Homepage) - Landing Page Modern
+ * Template Halaman Utama (Homepage) - Modern Mobile-First Redesign
  * Tema 1 - Webskul
  */
 ?>
 
-<!-- 1. HERO SECTION (CAROUSEL) -->
+<!-- 1. HERO CAROUSEL SECTION -->
 <?php $sliders = get_image_sliders(); if ($sliders->getNumRows() > 0) { ?>
-    <section class="hero-section">
-        <div id="landingHeroCarousel" class="carousel slide carousel-fade" data-ride="carousel" data-interval="6000">
-            <ol class="carousel-indicators">
+    <section class="hero-slider-section">
+        <div id="modernHeroCarousel" class="carousel slide carousel-fade" data-ride="carousel" data-interval="6500">
+            <!-- Carousel Indicators -->
+            <ol class="carousel-indicators hero-indicators">
                 <?php $idx = 0; foreach($sliders->getResult() as $row) { ?>
-                    <li data-target="#landingHeroCarousel" data-slide-to="<?=$idx?>" <?=$idx == 0 ? 'class="active"' : ''?>></li>
+                    <li data-target="#modernHeroCarousel" data-slide-to="<?=$idx?>" <?=$idx == 0 ? 'class="active"' : ''?>></li>
                 <?php $idx++; } ?>
             </ol>
+
+            <!-- Carousel Slides -->
             <div class="carousel-inner">
                 <?php $idx = 0; foreach($sliders->getResult() as $row) { ?>
-                    <div class="carousel-item <?=$idx == 0 ? 'active' : ''?>">
-                        <div class="hero-slide-image" style="background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.85) 100%), url('<?=base_url('media_library/image_sliders/'.$row->image);?>');"></div>
-                        <div class="carousel-caption d-flex align-items-center">
-                            <div class="container text-left">
-                                <div class="row">
-                                    <div class="col-lg-8 col-md-10">
-                                        <span class="badge badge-accent mb-3 text-uppercase tracking-wider">Selamat Datang</span>
-                                        <h1 class="hero-title font-weight-bold text-white mb-3">
+                    <div class="carousel-item hero-carousel-item <?=$idx == 0 ? 'active' : ''?>">
+                        <div class="hero-slide-backdrop" style="background-image: url('<?=base_url('media_library/image_sliders/'.$row->image);?>');"></div>
+                        <div class="hero-overlay-gradient"></div>
+                        
+                        <div class="hero-content-wrapper">
+                            <div class="container">
+                                <div class="row align-items-center min-vh-hero">
+                                    <div class="col-lg-9 col-md-11 text-left">
+                                        <!-- Eyebrow Badge -->
+                                        <div class="hero-badge-pill mb-3 d-inline-flex align-items-center">
+                                            <span class="pulse-dot mr-2"></span>
+                                            <span>Portal Resmi Sekolah Berkualitas</span>
+                                        </div>
+
+                                        <!-- Hero Title -->
+                                        <h2 class="hero-main-title font-weight-bold text-white mb-3">
                                             <?=__session('school_profile')['school_name']?>
-                                        </h1>
-                                        <p class="hero-subtitle text-light mb-4">
-                                            <?=$row->caption;?>
+                                        </h2>
+
+                                        <!-- Hero Subtitle / Caption -->
+                                        <p class="hero-main-caption text-light-80 mb-4">
+                                            <?=$row->caption ? $row->caption : 'Mewujudkan generasi berakhlak mulia, cerdas, kompetitif, dan berwawasan global dalam era transformasi digital.';?>
                                         </p>
-                                        <div class="hero-cta-buttons">
-                                            <a href="#about-section" class="btn btn-primary-gradient mr-3">
-                                                <i class="fa fa-info-circle mr-2"></i> Pelajari Selengkapnya
-                                            </a>
+
+                                        <!-- CTA Action Buttons -->
+                                        <div class="hero-cta-group d-flex flex-wrap align-items-center gap-3">
                                             <?php if (__session('admission')['admission_status'] == 'open') { ?>
-                                                <a href="<?=site_url('formulir-penerimaan-peserta-didik-baru')?>" class="btn btn-outline-light-custom">
-                                                    <i class="fa fa-user-plus mr-2"></i> PPDB Online
+                                                <a href="<?=site_url('formulir-penerimaan-peserta-didik-baru')?>" class="btn btn-primary-gradient btn-lg-modern">
+                                                    <i class="fa fa-user-plus mr-2"></i> Daftar PPDB <?=__session('admission_year')?>
                                                 </a>
                                             <?php } ?>
+                                            <a href="#about-section" class="btn btn-glass-secondary btn-lg-modern">
+                                                <i class="fa fa-compass mr-2"></i> Jelajahi Profil
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
@@ -46,31 +61,85 @@
                     </div>
                 <?php $idx++; } ?>
             </div>
-            <a class="carousel-control-prev" href="#landingHeroCarousel" role="button" data-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="sr-only">Sebelumnya</span>
+
+            <!-- Slide Nav Buttons -->
+            <a class="carousel-control-prev hero-control-btn" href="#modernHeroCarousel" role="button" data-slide="prev" aria-label="Sebelumnya">
+                <span class="control-arrow-box"><i class="fa fa-angle-left"></i></span>
             </a>
-            <a class="carousel-control-next" href="#landingHeroCarousel" role="button" data-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="sr-only">Berikutnya</span>
+            <a class="carousel-control-next hero-control-btn" href="#modernHeroCarousel" role="button" data-slide="next" aria-label="Berikutnya">
+                <span class="control-arrow-box"><i class="fa fa-angle-right"></i></span>
             </a>
         </div>
     </section>
 <?php } ?>
 
-<!-- 2. QUOTE TICKER (JIKA ADA) -->
-<?php $quotes = get_quotes(); if ($quotes->getNumRows() > 0) { ?>
-    <section class="ticker-quote-bar py-3 bg-white border-bottom">
-        <div class="container">
-            <div class="d-flex align-items-center">
-                <div class="ticker-badge px-3 py-1 mr-3 text-white text-uppercase font-weight-bold">
-                    <i class="fa fa-quote-left mr-2"></i> Inspirasi
+<!-- 2. QUICK STATS BENTO STRIP (HERO HIGHLIGHTS) -->
+<section class="stats-bento-section">
+    <div class="container">
+        <div class="stats-bento-card shadow-lg-custom">
+            <div class="row no-gutters">
+                <div class="col-lg-3 col-6 bento-stat-item border-right-sm">
+                    <div class="stat-content-box d-flex align-items-center">
+                        <div class="stat-icon-chip bg-blue-subtle text-primary mr-3">
+                            <i class="fa fa-users"></i>
+                        </div>
+                        <div>
+                            <div class="stat-number font-weight-bold">1,200+</div>
+                            <div class="stat-label text-muted small">Peserta Didik Aktif</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="ticker-wrapper flex-grow-1 overflow-hidden position-relative">
-                    <ul id="quote-ticker-list" class="list-unstyled mb-0">
+                <div class="col-lg-3 col-6 bento-stat-item border-right-lg">
+                    <div class="stat-content-box d-flex align-items-center">
+                        <div class="stat-icon-chip bg-amber-subtle text-warning mr-3">
+                            <i class="fa fa-certificate"></i>
+                        </div>
+                        <div>
+                            <div class="stat-number font-weight-bold">Akreditasi A</div>
+                            <div class="stat-label text-muted small">Predikat Unggul</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6 bento-stat-item border-right-sm">
+                    <div class="stat-content-box d-flex align-items-center">
+                        <div class="stat-icon-chip bg-emerald-subtle text-success mr-3">
+                            <i class="fa fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <div class="stat-number font-weight-bold">80+ Guru</div>
+                            <div class="stat-label text-muted small">Pendidik Profesional</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6 bento-stat-item">
+                    <div class="stat-content-box d-flex align-items-center">
+                        <div class="stat-icon-chip bg-purple-subtle text-accent mr-3">
+                            <i class="fa fa-trophy"></i>
+                        </div>
+                        <div>
+                            <div class="stat-number font-weight-bold">25+ Ekskul</div>
+                            <div class="stat-label text-muted small">Pengembangan Minat</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. QUOTE / TICKER BAR (JIKA ADA) -->
+<?php $quotes = get_quotes(); if ($quotes->getNumRows() > 0) { ?>
+    <section class="modern-ticker-section py-2 bg-white border-bottom">
+        <div class="container">
+            <div class="ticker-box-inner d-flex align-items-center">
+                <span class="ticker-label-badge mr-3">
+                    <i class="fa fa-quote-left mr-1"></i> Mutiara Kata
+                </span>
+                <div class="ticker-text-slider flex-grow-1 overflow-hidden">
+                    <ul id="quoteTicker" class="list-unstyled m-0 p-0">
                         <?php $qIdx = 0; foreach($quotes->getResult() as $row) { ?>
-                            <li class="ticker-item <?=$qIdx == 0 ? 'active' : ''?>">
-                                "<?=$row->quote?>" — <span class="font-weight-bold text-primary"><?=$row->quote_by?></span>
+                            <li class="ticker-slide-item <?=$qIdx == 0 ? 'active' : ''?>">
+                                "<?=$row->quote?>" — <strong class="text-primary"><?=$row->quote_by?></strong>
                             </li>
                         <?php $qIdx++; } ?>
                     </ul>
@@ -79,174 +148,173 @@
         </div>
     </section>
     <script>
-        $(document).ready(function() {
-            let items = $('#quote-ticker-list .ticker-item');
-            if (items.length > 1) {
-                let current = 0;
-                setInterval(function() {
-                    $(items[current]).removeClass('active');
-                    current = (current + 1) % items.length;
-                    $(items[current]).addClass('active');
-                }, 5000);
-            }
-        });
+    $(document).ready(function() {
+        let items = $('#quoteTicker .ticker-slide-item');
+        if (items.length > 1) {
+            let current = 0;
+            setInterval(function() {
+                $(items[current]).removeClass('active');
+                current = (current + 1) % items.length;
+                $(items[current]).addClass('active');
+            }, 5500);
+        }
+    });
     </script>
 <?php } ?>
 
-<!-- 3. KEUNGGULAN SEKOLAH (FEATURES SECTION) -->
-<section id="features-section" class="py-5 bg-light-modern">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="section-tagline">Mengapa Memilih Kami?</span>
-            <h2 class="section-title font-weight-bold">Keunggulan Utama Sekolah</h2>
-            <div class="section-divider mx-auto"></div>
+<!-- 4. KEUNGGULAN UTAMA SEKOLAH -->
+<section id="features-section" class="py-5 bg-surface-subtle">
+    <div class="container py-lg-4">
+        <div class="section-header-modern text-center mb-5">
+            <span class="section-tag-pill">Pusat Keunggulan</span>
+            <h2 class="section-title font-weight-bold mt-2">Mengapa Memilih <?=__session('school_profile')['school_name']?>?</h2>
+            <p class="section-subtitle text-muted mx-auto">Kami berdedikasi menciptakan lingkungan pendidikan holistik yang memadukan keunggulan akademik, integritas moral, dan kesiapan masa depan.</p>
         </div>
+
         <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card-feature text-center p-4">
-                    <div class="feature-icon-wrapper mb-3 mx-auto">
-                        <i class="fa fa-graduation-cap"></i>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card-modern h-100 p-4 bg-white rounded-xl shadow-sm-custom border transition-all">
+                    <div class="feature-icon-box bg-blue-subtle text-primary mb-3">
+                        <i class="fa fa-book"></i>
                     </div>
-                    <h4 class="font-weight-bold mb-2">Kurikulum Unggulan</h4>
-                    <p class="text-muted">Kurikulum adaptif berbasis kompetensi global untuk membekali siswa dengan ilmu pengetahuan dan karakter mulia.</p>
+                    <h4 class="feature-card-title font-weight-bold mb-2">Kurikulum Terintegrasi</h4>
+                    <p class="feature-card-desc text-muted mb-0">
+                        Kurikulum adaptif berstandar nasional dan global yang memadukan teori terapan, pembentukan karakter, serta kompetensi digital terdepan.
+                    </p>
                 </div>
             </div>
-            <div class="col-md-4 mb-4">
-                <div class="card-feature text-center p-4">
-                    <div class="feature-icon-wrapper mb-3 mx-auto">
-                        <i class="fa fa-flask"></i>
+
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card-modern h-100 p-4 bg-white rounded-xl shadow-sm-custom border transition-all">
+                    <div class="feature-icon-box bg-purple-subtle text-accent mb-3">
+                        <i class="fa fa-laptop"></i>
                     </div>
-                    <h4 class="font-weight-bold mb-2">Fasilitas Modern</h4>
-                    <p class="text-muted">Laboratorium teknologi, perpustakaan multimedia, serta sarana olahraga yang representatif mendukung kenyamanan belajar.</p>
+                    <h4 class="feature-card-title font-weight-bold mb-2">Fasilitas & Lab Modern</h4>
+                    <p class="feature-card-desc text-muted mb-0">
+                        Didukung laboratorium komputer mutakhir, perpustakaan digital terintegrasi, ruang kelas multimedia, dan sarana olahraga representatif.
+                    </p>
                 </div>
             </div>
-            <div class="col-md-4 mb-4">
-                <div class="card-feature text-center p-4">
-                    <div class="feature-icon-wrapper mb-3 mx-auto">
-                        <i class="fa fa-trophy"></i>
+
+            <div class="col-lg-4 col-md-12 mb-4">
+                <div class="feature-card-modern h-100 p-4 bg-white rounded-xl shadow-sm-custom border transition-all">
+                    <div class="feature-icon-box bg-emerald-subtle text-success mb-3">
+                        <i class="fa fa-star"></i>
                     </div>
-                    <h4 class="font-weight-bold mb-2">Prestasi & Ekstrakurikuler</h4>
-                    <p class="text-muted">Beragam kegiatan non-akademik aktif guna mengasah minat, bakat, kepemimpinan, dan meraih prestasi tingkat nasional.</p>
+                    <h4 class="feature-card-title font-weight-bold mb-2">Prestasi & Pembinaan Bakat</h4>
+                    <p class="feature-card-desc text-muted mb-0">
+                        Program ekstrakurikuler komprehensif untuk mengasah potensi kepemimpinan, seni, olahraga, dan sains hingga tingkat nasional.
+                    </p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 4. SAMBUTAN KEPALA SEKOLAH (ABOUT SECTION) -->
-<section id="about-section" class="py-5 bg-white">
-    <div class="container">
+<!-- 5. SAMBUTAN KEPALA SEKOLAH (ABOUT SECTION) -->
+<section id="about-section" class="py-5 bg-white position-relative overflow-hidden">
+    <div class="container py-lg-4">
         <div class="row align-items-center">
+            <!-- Left: Headmaster Photo Card -->
             <div class="col-lg-5 text-center mb-4 mb-lg-0">
-                <div class="about-image-frame position-relative d-inline-block">
-                    <img src="<?=base_url('media_library/images/').__session('school_profile')['headmaster_photo'];?>" class="img-fluid rounded-custom shadow-lg-custom" alt="<?=__session('school_profile')['headmaster']?>">
-                    <div class="about-image-badge text-left">
-                        <h5 class="m-0 text-white font-weight-bold"><?=__session('school_profile')['headmaster']?></h5>
-                        <small class="text-accent">- Kepala Sekolah -</small>
+                <div class="headmaster-photo-card position-relative d-inline-block">
+                    <div class="photo-glow-backdrop"></div>
+                    <img src="<?=base_url('media_library/images/').__session('school_profile')['headmaster_photo'];?>" 
+                         class="headmaster-img rounded-xl shadow-lg-custom" 
+                         alt="<?=__session('school_profile')['headmaster']?>">
+                    
+                    <div class="headmaster-badge-box text-left">
+                        <h6 class="headmaster-name font-weight-bold text-white mb-0"><?=__session('school_profile')['headmaster']?></h6>
+                        <small class="headmaster-role text-accent">Kepala Sekolah</small>
                     </div>
                 </div>
             </div>
+
+            <!-- Right: Speech Excerpt -->
             <div class="col-lg-7 pl-lg-5">
-                <span class="section-tagline">Sambutan Hangat</span>
-                <h2 class="section-title font-weight-bold mb-3">Sambutan Kepala Sekolah</h2>
-                <div class="section-divider mb-4"></div>
-                <div class="speech-content text-justify text-muted lead-custom">
-                    <?=word_limiter(strip_tags(get_opening_speech()), 120);?>
+                <div class="about-speech-content">
+                    <span class="section-tag-pill">Prakata Pimpinan</span>
+                    <h2 class="section-title font-weight-bold mt-2 mb-3">Sambutan Kepala Sekolah</h2>
+                    <div class="speech-quote-icon mb-3 text-primary opacity-20">
+                        <i class="fa fa-quote-left fa-2x"></i>
+                    </div>
+                    <div class="speech-text-lead text-muted mb-4">
+                        <?=word_limiter(strip_tags(get_opening_speech()), 110);?>
+                    </div>
+                    <div class="speech-actions">
+                        <a href="<?=site_url(opening_speech_route());?>" class="btn btn-primary-gradient px-4 py-2 font-weight-semibold">
+                            Baca Sambutan Selengkapnya <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
                 </div>
-                <div class="mt-4">
-                    <a href="<?=site_url(opening_speech_route());?>" class="btn btn-primary-gradient">
-                        Baca Selengkapnya <i class="fa fa-arrow-right ml-2"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. KABAR & INFORMASI TERKINI (NEWS GRID) -->
+<?php $latestPosts = get_latest_posts(3); if ($latestPosts->getNumRows() > 0) { ?>
+    <section class="py-5 bg-surface-subtle">
+        <div class="container py-lg-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+                <div>
+                    <span class="section-tag-pill">Kabar Sekolah</span>
+                    <h2 class="section-title font-weight-bold mt-2 mb-0">Tulisan & Informasi Terkini</h2>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <a href="<?=site_url('kategori/berita')?>" class="btn btn-outline-primary-custom d-none d-md-inline-flex align-items-center">
+                        Lihat Semua Berita <i class="fa fa-chevron-right ml-2"></i>
                     </a>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
 
-<!-- 5. STATISTIK SEKOLAH -->
-<section class="py-5 stats-section text-white">
-    <div class="container">
-        <div class="row text-center">
-            <div class="col-md-3 col-6 mb-4 mb-md-0">
-                <div class="stat-box">
-                    <div class="stat-icon mb-2"><i class="fa fa-users"></i></div>
-                    <h2 class="font-weight-bold counter-value">1,200+</h2>
-                    <p class="text-light-50 m-0">Siswa Aktif</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6 mb-4 mb-md-0">
-                <div class="stat-box">
-                    <div class="stat-icon mb-2"><i class="fa fa-certificate"></i></div>
-                    <h2 class="font-weight-bold counter-value">A</h2>
-                    <p class="text-light-50 m-0">Akreditasi</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6">
-                <div class="stat-box">
-                    <div class="stat-icon mb-2"><i class="fa fa-briefcase"></i></div>
-                    <h2 class="font-weight-bold counter-value">80+</h2>
-                    <p class="text-light-50 m-0">Tenaga Pendidik</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6">
-                <div class="stat-box">
-                    <div class="stat-icon mb-2"><i class="fa fa-smile-o"></i></div>
-                    <h2 class="font-weight-bold counter-value">25+</h2>
-                    <p class="text-light-50 m-0">Ekstrakurikuler</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 6. TULISAN/BERITA TERBARU -->
-<?php $latestPosts = get_latest_posts(3); if ($latestPosts->getNumRows() > 0) { ?>
-    <section class="py-5 bg-light-modern">
-        <div class="container">
-            <div class="d-flex justify-content-between align-items-end mb-4">
-                <div>
-                    <span class="section-tagline">Kabar Terbaru</span>
-                    <h2 class="section-title font-weight-bold mb-0">Tulisan & Informasi Terkini</h2>
-                </div>
-                <a href="<?=site_url('kategori/berita')?>" class="btn btn-outline-primary-custom d-none d-md-inline-block">
-                    Lihat Semua Berita <i class="fa fa-chevron-right ml-1"></i>
-                </a>
-            </div>
-            <div class="section-divider mb-5"></div>
             <div class="row">
                 <?php foreach($latestPosts->getResult() as $row) { ?>
                     <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="card-news h-100 shadow-sm-custom border-0 bg-white">
-                            <div class="card-news-img-wrapper position-relative">
-                                <img src="<?=base_url('media_library/posts/medium/'.$row->post_image)?>" class="card-img-top-news" alt="<?=$row->post_title?>">
-                                <div class="card-news-date">
-                                    <span class="day"><?=date('d', strtotime($row->created_at))?></span>
-                                    <span class="month"><?=bulan(date('m', strtotime($row->created_at)))?></span>
+                        <article class="news-card-modern h-100 bg-white rounded-xl shadow-sm-custom border overflow-hidden d-flex flex-column transition-all">
+                            <!-- Image Frame -->
+                            <div class="news-img-frame position-relative overflow-hidden">
+                                <img src="<?=base_url('media_library/posts/medium/'.$row->post_image)?>" 
+                                     class="news-thumbnail w-100" 
+                                     alt="<?=$row->post_title?>"
+                                     loading="lazy">
+                                <div class="news-date-badge">
+                                    <span class="date-day"><?=date('d', strtotime($row->created_at))?></span>
+                                    <span class="date-month"><?=bulan(date('m', strtotime($row->created_at)))?></span>
                                 </div>
                             </div>
-                            <div class="card-news-body p-4">
-                                <div class="card-news-meta mb-2">
-                                    <span class="mr-3"><i class="fa fa-user text-primary mr-1"></i> <?=$row->post_author?></span>
-                                    <span><i class="fa fa-eye text-primary mr-1"></i> <?=$row->post_counter?> kali</span>
+
+                            <!-- Card Body -->
+                            <div class="news-card-body p-4 d-flex flex-column flex-grow-1">
+                                <div class="news-meta-row d-flex align-items-center text-muted small mb-2">
+                                    <span class="mr-3"><i class="fa fa-user-circle-o text-primary mr-1"></i> <?=$row->post_author?></span>
+                                    <span><i class="fa fa-eye text-primary mr-1"></i> <?=$row->post_counter?> tayang</span>
                                 </div>
-                                <h5 class="card-news-title font-weight-bold mb-3">
-                                    <a href="<?=site_url('read/'.$row->id.'/'.$row->post_slug)?>" class="text-dark-blue">
-                                        <?=word_limiter($row->post_title, 8)?>
+
+                                <h5 class="news-card-title font-weight-bold mb-3">
+                                    <a href="<?=site_url('read/'.$row->id.'/'.$row->post_slug)?>" class="news-title-link">
+                                        <?=word_limiter($row->post_title, 9)?>
                                     </a>
                                 </h5>
-                                <p class="card-news-excerpt text-muted mb-4">
-                                    <?=substr(strip_tags($row->post_content), 0, 100)?>...
+
+                                <p class="news-card-excerpt text-muted small flex-grow-1 mb-4">
+                                    <?=substr(strip_tags($row->post_content), 0, 115)?>...
                                 </p>
-                                <a href="<?=site_url('read/'.$row->id.'/'.$row->post_slug)?>" class="read-more-link font-weight-bold">
-                                    Selengkapnya <i class="fa fa-long-arrow-right ml-1"></i>
-                                </a>
+
+                                <div class="news-card-footer pt-3 border-top">
+                                    <a href="<?=site_url('read/'.$row->id.'/'.$row->post_slug)?>" class="read-more-link font-weight-semibold">
+                                        Selengkapnya <i class="fa fa-long-arrow-right ml-1"></i>
+                                    </a>
+                                </div>
                             </div>
-                        </div>
+                        </article>
                     </div>
                 <?php } ?>
             </div>
+
+            <!-- Mobile View All Button -->
             <div class="text-center mt-3 d-md-none">
-                <a href="<?=site_url('kategori/berita')?>" class="btn btn-outline-primary-custom btn-block">
+                <a href="<?=site_url('kategori/berita')?>" class="btn btn-outline-primary-custom btn-block py-2">
                     Lihat Semua Berita <i class="fa fa-chevron-right ml-1"></i>
                 </a>
             </div>
@@ -254,7 +322,7 @@
     </section>
 <?php } ?>
 
-<!-- 7. GALERI FOTO & VIDEO TERBARU -->
+<!-- 7. DOKUMENTASI KEGIATAN & VIDEO -->
 <?php 
 $albums = get_albums(2); 
 $videos = get_videos(2); 
@@ -262,161 +330,152 @@ $has_albums = ($albums->getNumRows() > 0);
 $has_videos = ($videos->getNumRows() > 0);
 ?>
 <section class="py-5 bg-white">
-    <div class="container">
-        
-        <!-- BAGIAN 1: ALBUM FOTO KEGIATAN -->
-        <div class="row justify-content-center mb-5">
-            <div class="col-lg-8 text-center">
-                <div class="mb-4">
-                    <span class="section-tagline text-accent">Galeri Dokumentasi</span>
-                    <h3 class="section-title font-weight-bold">Album Foto Kegiatan</h3>
-                    <div class="section-divider mx-auto"></div>
+    <div class="container py-lg-4">
+        <div class="section-header-modern text-center mb-5">
+            <span class="section-tag-pill">Galeri & Media</span>
+            <h2 class="section-title font-weight-bold mt-2">Dokumentasi Aktivitas Sekolah</h2>
+            <p class="section-subtitle text-muted mx-auto">Momen berharga, pembelajaran kreatif, dan berbagai aktivitas kesiswaan terekam dalam foto serta video.</p>
+        </div>
+
+        <div class="row">
+            <!-- Col 1: Photo Albums -->
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="media-column-header d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="font-weight-bold m-0"><i class="fa fa-camera text-primary mr-2"></i> Album Foto</h4>
+                    <?php if ($has_albums) { ?>
+                        <a href="<?=site_url('galeri-foto')?>" class="small font-weight-semibold text-primary">Semua Foto &rarr;</a>
+                    <?php } ?>
                 </div>
-                
+
                 <?php if ($has_albums) { ?>
-                    <!-- JIKA ADA ALBUM (GRID FOTO) -->
-                    <div class="row justify-content-center text-left">
+                    <div class="row">
                         <?php foreach($albums->getResult() as $row) { ?>
-                            <div class="col-md-6 mb-4">
-                                <div class="card-gallery position-relative overflow-hidden rounded-custom shadow-sm-custom">
-                                    <img src="<?=base_url('media_library/albums/'.$row->album_cover)?>" class="img-fluid gallery-img w-100" alt="<?=$row->album_title?>">
-                                    <div class="gallery-overlay d-flex flex-column justify-content-end p-3">
-                                        <h6 class="text-white font-weight-bold m-0"><?=$row->album_title?></h6>
-                                        <p class="text-accent small m-0"><?=$row->album_description?></p>
-                                        <button type="button" onclick="photo_preview(<?=$row->id?>)" class="btn-gallery-zoom mt-2">
-                                            <i class="fa fa-search-plus"></i> Lihat Foto
+                            <div class="col-sm-6 mb-3">
+                                <div class="album-card-modern position-relative rounded-xl overflow-hidden shadow-sm-custom">
+                                    <img src="<?=base_url('media_library/albums/'.$row->album_cover)?>" class="album-cover-img w-100" alt="<?=$row->album_title?>" loading="lazy">
+                                    <div class="album-overlay-gradient p-3 d-flex flex-column justify-content-end">
+                                        <h6 class="text-white font-weight-bold mb-1"><?=$row->album_title?></h6>
+                                        <small class="text-light-80"><?=$row->album_description ?: 'Dokumentasi kegiatan'?></small>
+                                        <button type="button" onclick="photo_preview(<?=$row->id?>)" class="btn-album-preview mt-2">
+                                            <i class="fa fa-expand mr-1"></i> Buka Album
                                         </button>
                                     </div>
                                 </div>
                             </div>
                         <?php } ?>
                     </div>
-                    <div class="mt-2">
-                        <a href="<?=site_url('galeri-foto')?>" class="btn btn-outline-primary-custom px-4">
-                            Lihat Semua Galeri Foto <i class="fa fa-arrow-circle-right ml-2"></i>
-                        </a>
-                    </div>
                 <?php } else { ?>
-                    <!-- JIKA KOSONG (PLACEHOLDER MINIMALIS TERPUSAT) -->
-                    <div class="py-3 px-4 rounded-custom bg-light-modern d-inline-block border" style="border-style: dashed !important; max-width: 500px;">
-                        <p class="text-muted small mb-0"><i class="fa fa-camera text-accent mr-2"></i> Belum ada dokumentasi album foto kegiatan saat ini.</p>
+                    <div class="p-4 rounded-xl bg-surface-subtle border text-center text-muted small">
+                        <i class="fa fa-picture-o fa-2x mb-2 text-muted opacity-40"></i>
+                        <p class="mb-0">Belum ada album foto kegiatan yang dipublikasikan.</p>
                     </div>
                 <?php } ?>
             </div>
-        </div>
 
-        <!-- BAGIAN 2: DOKUMENTASI VIDEO -->
-        <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-                <div class="mb-4">
-                    <span class="section-tagline text-accent">Dokumentasi Video</span>
-                    <h3 class="section-title font-weight-bold">Video Terbaru</h3>
-                    <div class="section-divider mx-auto"></div>
+            <!-- Col 2: Videos -->
+            <div class="col-lg-6">
+                <div class="media-column-header d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="font-weight-bold m-0"><i class="fa fa-youtube-play text-danger mr-2"></i> Video Sekolah</h4>
+                    <?php if ($has_videos) { ?>
+                        <a href="<?=site_url('galeri-video')?>" class="small font-weight-semibold text-primary">Semua Video &rarr;</a>
+                    <?php } ?>
                 </div>
-                
+
                 <?php if ($has_videos) { ?>
-                    <!-- JIKA ADA VIDEO (GRID VIDEO) -->
-                    <div class="row justify-content-center text-left">
+                    <div class="row">
                         <?php foreach($videos->getResult() as $row) { ?>
-                            <div class="col-md-6 mb-4">
-                                <div class="video-card rounded-custom overflow-hidden shadow-sm-custom">
+                            <div class="col-sm-6 mb-3">
+                                <div class="video-card-modern rounded-xl overflow-hidden shadow-sm-custom border">
                                     <div class="embed-responsive embed-responsive-16by9">
-                                        <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/<?=$row->post_content?>" allowfullscreen></iframe>
+                                        <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/<?=$row->post_content?>" allowfullscreen loading="lazy"></iframe>
                                     </div>
                                 </div>
                             </div>
                         <?php } ?>
                     </div>
-                    <div class="mt-2">
-                        <a href="<?=site_url('galeri-video')?>" class="btn btn-outline-primary-custom px-4">
-                            Lihat Semua Galeri Video <i class="fa fa-arrow-circle-right ml-2"></i>
-                        </a>
-                    </div>
                 <?php } else { ?>
-                    <!-- JIKA KOSONG (PLACEHOLDER MINIMALIS TERPUSAT) -->
-                    <div class="py-3 px-4 rounded-custom bg-light-modern d-inline-block border" style="border-style: dashed !important; max-width: 500px;">
-                        <p class="text-muted small mb-0"><i class="fa fa-video-camera text-accent mr-2"></i> Belum ada dokumentasi video kegiatan saat ini.</p>
+                    <div class="p-4 rounded-xl bg-surface-subtle border text-center text-muted small">
+                        <i class="fa fa-film fa-2x mb-2 text-muted opacity-40"></i>
+                        <p class="mb-0">Belum ada video kegiatan yang dipublikasikan.</p>
                     </div>
                 <?php } ?>
             </div>
         </div>
-
     </div>
 </section>
 
-<!-- 8. PANEL INTERAKSI PUBLIK (POLLING & NEWSLETTER) -->
+<!-- 8. INTERAKSI PUBLIK: POLLING & NEWSLETTER -->
 <?php $question = get_active_question(); ?>
-<section class="py-5 bg-dark-blue text-white interaction-section position-relative">
-    <div class="container">
+<section class="py-5 cta-interaction-section text-white position-relative overflow-hidden">
+    <div class="container py-lg-4 position-relative z-1">
         <?php if ($question) { ?>
-            <!-- JIKA JAJAK PENDAPAT AKTIF (TAMPILKAN LAYOUT 2 KOLOM) -->
             <div class="row align-items-center">
-                <!-- Jajak Pendapat -->
-                <div class="col-lg-6 mb-5 mb-lg-0 pr-lg-5 border-right-custom">
+                <!-- Polling Box -->
+                <div class="col-lg-6 mb-5 mb-lg-0 pr-lg-5 border-right-desk">
                     <div class="mb-4">
-                        <span class="section-tagline text-accent">Suara Anda</span>
-                        <h3 class="font-weight-bold text-white mb-2">Jajak Pendapat</h3>
-                        <div class="section-divider bg-accent mb-0" style="width: 40px; height: 3px;"></div>
+                        <span class="badge badge-accent-pill mb-2">Suara Komunitas</span>
+                        <h3 class="font-weight-bold text-white mb-2">Jajak Pendapat Publik</h3>
+                        <p class="text-light-80 small mb-0">Partisipasi Anda sangat berarti bagi kemajuan dan evaluasi layanan kami.</p>
                     </div>
-                    <div class="polling-box p-4 bg-glassmorphism rounded-custom">
-                        <h6 class="font-weight-bold text-white mb-3"><i class="fa fa-question-circle text-accent mr-2"></i> <?=$question->question?></h6>
+                    <div class="polling-card-modern p-4 bg-white-glass rounded-xl border-glass">
+                        <h6 class="font-weight-bold text-white mb-3">
+                            <i class="fa fa-question-circle text-accent mr-2"></i> <?=$question->question?>
+                        </h6>
                         <form id="poll-form" class="mb-3">
                             <?php $options = get_answers($question->id); foreach($options->getResult() as $option) { ?>
-                                <div class="custom-control custom-radio mb-3">
-                                    <input type="radio" id="answer_id_<?=$option->id?>" name="answer_id" value="<?=$option->id?>" class="custom-control-input">
-                                    <label class="custom-control-label text-light-50" for="answer_id_<?=$option->id?>"><?=$option->answer?></label>
-                                </div>
+                                <label class="poll-option-radio d-flex align-items-center p-2 rounded-lg mb-2 cursor-pointer">
+                                    <input type="radio" id="answer_id_<?=$option->id?>" name="answer_id" value="<?=$option->id?>" class="mr-3">
+                                    <span class="text-white small"><?=$option->answer?></span>
+                                </label>
                             <?php } ?>
                         </form>
-                        <div class="d-flex align-items-center">
-                            <button type="button" onclick="vote(); return false;" class="btn btn-accent px-4 py-2 font-weight-bold rounded-pill shadow-sm">
-                                <i class="fa fa-paper-plane mr-2"></i> Kirim Pilihan
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            <button type="button" onclick="vote(); return false;" class="btn btn-accent-gold px-4 py-2 font-weight-bold rounded-pill">
+                                <i class="fa fa-paper-plane mr-2"></i> Kirim Jawaban
                             </button>
-                            <a href="<?=site_url('hasil-jajak-pendapat')?>" class="btn btn-link text-accent ml-3 font-weight-bold">
-                                <i class="fa fa-bar-chart mr-1"></i> Lihat Hasil
+                            <a href="<?=site_url('hasil-jajak-pendapat')?>" class="btn btn-link text-white small font-weight-semibold ml-2">
+                                <i class="fa fa-bar-chart mr-1"></i> Lihat Hasil Polling
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Berlangganan Berita -->
+                <!-- Newsletter Box -->
                 <div class="col-lg-6 pl-lg-5">
                     <div class="mb-4">
-                        <span class="section-tagline text-accent">Tetap Terhubung</span>
-                        <h3 class="font-weight-bold text-white mb-2">Berlangganan Berita</h3>
-                        <div class="section-divider bg-accent mb-0" style="width: 40px; height: 3px;"></div>
+                        <span class="badge badge-accent-pill mb-2">Tetap Terhubung</span>
+                        <h3 class="font-weight-bold text-white mb-2">Langganan Warta Sekolah</h3>
+                        <p class="text-light-80 small mb-0">Dapatkan rilis pengumuman resmi, agenda sekolah, dan kabar prestasi langsung di email Anda.</p>
                     </div>
-                    <p class="text-light-50 mb-4">Dapatkan informasi kegiatan, prestasi, dan pengumuman terbaru langsung di email Anda.</p>
-                    <div class="newsletter-wrapper-modern">
-                        <div class="newsletter-input-group">
-                            <input type="email" id="subscriber" onkeydown="if (event.keyCode == 13) { subscribe(); return false; }" class="form-control-newsletter" placeholder="Masukkan alamat email Anda...">
-                            <button type="button" onclick="subscribe();" class="btn-newsletter-submit">
+                    <div class="newsletter-form-container">
+                        <div class="newsletter-input-box position-relative">
+                            <input type="email" id="subscriber" onkeydown="if (event.keyCode == 13) { subscribe(); return false; }" class="form-control newsletter-input" placeholder="Ketik alamat email Anda..." required>
+                            <button type="button" onclick="subscribe();" class="btn btn-newsletter-submit">
                                 Daftar <i class="fa fa-paper-plane ml-1"></i>
                             </button>
                         </div>
-                        <small class="text-light-50 d-block mt-2 ml-3 font-italic"><i class="fa fa-lock mr-1 text-accent"></i> Kami menjamin privasi email Anda dan bebas spam.</small>
+                        <small class="text-light-70 d-block mt-2 font-italic">
+                            <i class="fa fa-shield mr-1 text-accent"></i> Kami menjaga privasi data Anda. Bebas spam dan dapat dibatalkan kapan saja.
+                        </small>
                     </div>
                 </div>
             </div>
         <?php } else { ?>
-            <!-- JIKA JAJAK PENDAPAT TIDAK AKTIF (TAMPILKAN NEWSLETTER SAJA DI TENGAH) -->
+            <!-- Single Centered Newsletter Box -->
             <div class="row justify-content-center text-center">
                 <div class="col-lg-7 col-md-9">
-                    <div class="mb-3">
-                        <span class="section-tagline text-accent">Berlangganan</span>
-                        <h2 class="font-weight-bold text-white mb-2">Dapatkan Berita & Update Terbaru</h2>
-                        <div class="section-divider bg-accent mx-auto" style="width: 50px; height: 3px;"></div>
+                    <span class="badge badge-accent-pill mb-2">Warta Digital</span>
+                    <h3 class="font-weight-bold text-white mb-3">Dapatkan Info & Pengumuman Sekolah</h3>
+                    <p class="text-light-80 mb-4 px-lg-4">Daftarkan email Anda untuk menerima informasi terupdate mengenai agenda akademik, kegiatan kesiswaan, dan pengumuman resmi.</p>
+                    <div class="newsletter-input-box position-relative max-w-500 mx-auto">
+                        <input type="email" id="subscriber" onkeydown="if (event.keyCode == 13) { subscribe(); return false; }" class="form-control newsletter-input" placeholder="Masukkan alamat email Anda..." required>
+                        <button type="button" onclick="subscribe();" class="btn btn-newsletter-submit">
+                            Berlangganan <i class="fa fa-paper-plane ml-1"></i>
+                        </button>
                     </div>
-                    <p class="text-light-50 mb-4 px-lg-4">Dapatkan informasi penting, pengumuman resmi, kegiatan sekolah, dan rilis berita terbaru langsung ke kotak masuk email Anda secara gratis.</p>
-                    <div class="newsletter-wrapper-modern text-left">
-                        <div class="newsletter-input-group">
-                            <input type="email" id="subscriber" onkeydown="if (event.keyCode == 13) { subscribe(); return false; }" class="form-control-newsletter" placeholder="Masukkan alamat email Anda...">
-                            <button type="button" onclick="subscribe();" class="btn-newsletter-submit">
-                                Berlangganan <i class="fa fa-chevron-right ml-1"></i>
-                            </button>
-                        </div>
-                        <small class="text-light-50 d-block mt-2 ml-3 text-center font-italic"><i class="fa fa-lock mr-1 text-accent"></i> Kami menjamin privasi email Anda dan bebas spam.</small>
-                    </div>
+                    <small class="text-light-70 d-block mt-2 font-italic">
+                        <i class="fa fa-shield mr-1 text-accent"></i> Kami menjamin privasi Anda dan bebas spam.
+                    </small>
                 </div>
             </div>
         <?php } ?>
