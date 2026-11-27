@@ -110,78 +110,82 @@
 		<?php } ?>
 
 		<?php if (filter_var(__session('is_super_admin'), FILTER_VALIDATE_BOOLEAN) || filter_var(__session('is_admin'), FILTER_VALIDATE_BOOLEAN)) { ?>
-			<?php if (has_privilege('reference')) { ?>
-				<li class="treeview <?=isset($reference) ? 'active':'';?>">
+			<?php if (has_privilege('academic') || has_privilege('reference')) { ?>
+				<li class="treeview <?=isset($academic) || isset($reference) ? 'active':'';?>">
 					<a href="#">
-						<i class="fa fa-list"></i> <span>DATA INDUK</span> <i class="fa fa-angle-left pull-right"></i>
+						<i class="fa fa-graduation-cap"></i> <span>AKADEMIK & KESISWAAN</span> <i class="fa fa-angle-left pull-right"></i>
 					</a>
 					<ul class="treeview-menu">
-						<li <?=isset($buildings) ? 'class="active"':'';?>><a href="<?=site_url('reference/buildings');?>"><i class="fa fa-angle-double-right"></i> Gedung</a></li>
-						<li <?=isset($special_needs) ? 'class="active"':'';?>><a href="<?=site_url('reference/special_needs');?>"><i class="fa fa-angle-double-right"></i> Kebutuhan Khusus</a></li>
-						<li <?=isset($educations) ? 'class="active"':'';?>><a href="<?=site_url('reference/educations');?>"><i class="fa fa-angle-double-right"></i> Pendidikan</a></li>
-						<li <?=isset($employments) ? 'class="active"':'';?>><a href="<?=site_url('reference/employments');?>"><i class="fa fa-angle-double-right"></i> Pekerjaan</a></li>
-						<li <?=isset($rooms) ? 'class="active"':'';?>><a href="<?=site_url('reference/rooms');?>"><i class="fa fa-angle-double-right"></i> Ruangan</a></li>
-					</ul>
-				</li>
-			<?php } ?>
-		<?php } ?>
-
-		<?php if (filter_var(__session('is_super_admin'), FILTER_VALIDATE_BOOLEAN) || filter_var(__session('is_admin'), FILTER_VALIDATE_BOOLEAN)) { ?>
-			<?php if (has_privilege('academic')) { ?>
-				<li class="treeview <?=isset($academic) ? 'active':'';?>">
-					<a href="#">
-						<i class="fa fa-address-book-o"></i> <span>AKADEMIK</span> <i class="fa fa-angle-left pull-right"></i>
-					</a>
-					<ul class="treeview-menu">
+						<!-- 1. Data Pokok Siswa & Kelas -->
 						<li class="treeview <?=isset($academic_references) ? 'active':'';?>">
-							<a href="#"><i class="fa fa-angle-double-right"></i> Data Induk <i class="fa fa-angle-left pull-right"></i></a>
+							<a href="#"><i class="fa fa-angle-double-right"></i> Data Pokok Siswa & Kelas <i class="fa fa-angle-left pull-right"></i></a>
 							<ul class="treeview-menu">
-								<li <?=isset($alumni) ? 'class="active"':'';?>><a href="<?=site_url('academic/alumni');?>"><i class="fa fa-angle-double-right"></i> Alumni</a></li>
-								<li <?=isset($majors) ? 'class="active"':'';?>><a href="<?=site_url('academic/majors');?>"><i class="fa fa-angle-double-right"></i> Jurusan</a></li>
-								<li <?=isset($class_groups) ? 'class="active"':'';?>><a href="<?=site_url('academic/class_groups');?>"><i class="fa fa-angle-double-right"></i> Kelas</a></li>
-								<li <?=isset($subjects) ? 'class="active"':'';?>><a href="<?=site_url('academic/subjects');?>"><i class="fa fa-angle-double-right"></i> Mata Pelajaran</a></li>
-								<li <?=isset($transportations) ? 'class="active"':'';?>><a href="<?=site_url('academic/transportations');?>"><i class="fa fa-angle-double-right"></i> Moda Transportasi</a></li>
-								<li <?=isset($monthly_incomes) ? 'class="active"':'';?>><a href="<?=site_url('academic/monthly_incomes');?>"><i class="fa fa-angle-double-right"></i> Penghasilan Bulanan</a></li>
-								<li <?=isset($students) ? 'class="active"':'';?>><a href="<?=site_url('academic/students');?>"><i class="fa fa-angle-double-right"></i> Peserta Didik</a></li>
-								<li <?=isset($student_status) ? 'class="active"':'';?>><a href="<?=site_url('academic/student_status');?>"><i class="fa fa-angle-double-right"></i> Status Peserta Didik</a></li>
-								<li <?=isset($academic_years) ? 'class="active"':'';?>><a href="<?=site_url('academic/academic_years');?>"><i class="fa fa-angle-double-right"></i> Tahun Pelajaran</a></li>
-								<li <?=isset($residences) ? 'class="active"':'';?>><a href="<?=site_url('academic/residences');?>"><i class="fa fa-angle-double-right"></i> Tempat Tinggal</a></li>
+								<li <?=isset($academic_years) ? 'class="active"':'';?>><a href="<?=site_url('academic/academic_years');?>"><i class="fa fa-calendar"></i> Tahun Pelajaran</a></li>
+								<li <?=isset($majors) ? 'class="active"':'';?>><a href="<?=site_url('academic/majors');?>"><i class="fa fa-sitemap"></i> Jurusan</a></li>
+								<li <?=isset($class_groups) ? 'class="active"':'';?>><a href="<?=site_url('academic/class_groups');?>"><i class="fa fa-cubes"></i> Kelas</a></li>
+								<li <?=isset($subjects) ? 'class="active"':'';?>><a href="<?=site_url('academic/subjects');?>"><i class="fa fa-book"></i> Mata Pelajaran</a></li>
+								<li <?=isset($students) ? 'class="active"':'';?>><a href="<?=site_url('academic/students');?>"><i class="fa fa-users"></i> Peserta Didik</a></li>
+								<li <?=isset($student_status) ? 'class="active"':'';?>><a href="<?=site_url('academic/student_status');?>"><i class="fa fa-id-card-o"></i> Status Siswa</a></li>
+								<li <?=isset($alumni) ? 'class="active"':'';?>><a href="<?=site_url('academic/alumni');?>"><i class="fa fa-mortar-board"></i> Alumni</a></li>
 							</ul>
 						</li>
-						<li class="treeview <?=isset($academic_chart) ? 'active':'';?>">
-							<a href="#"><i class="fa fa-angle-double-right"></i> Grafik <i class="fa fa-angle-left pull-right"></i></a>
+
+						<!-- 2. Sarana & Prasarana Fisik -->
+						<li class="treeview <?=isset($buildings) || isset($rooms) ? 'active':'';?>">
+							<a href="#"><i class="fa fa-angle-double-right"></i> Sarana & Prasarana <i class="fa fa-angle-left pull-right"></i></a>
 							<ul class="treeview-menu">
-								<li <?=isset($by_class_groups) ? 'class="active"':'';?>><a href="<?=site_url('academic/by_class_groups');?>"><i class="fa fa-angle-double-right"></i> Kelas</a></li>
-								<li <?=isset($by_student_status) ? 'class="active"':'';?>><a href="<?=site_url('academic/by_student_status');?>"><i class="fa fa-angle-double-right"></i> Status Peserta Didik</a></li>
-								<li <?=isset($by_end_date) ? 'class="active"':'';?>><a href="<?=site_url('academic/by_end_date');?>"><i class="fa fa-angle-double-right"></i> Tahun Lulus</a></li>
+								<li <?=isset($buildings) ? 'class="active"':'';?>><a href="<?=site_url('reference/buildings');?>"><i class="fa fa-building-o"></i> Gedung</a></li>
+								<li <?=isset($rooms) ? 'class="active"':'';?>><a href="<?=site_url('reference/rooms');?>"><i class="fa fa-th-large"></i> Ruangan</a></li>
 							</ul>
 						</li>
-						<li class="treeview <?=isset($academic_import) ? 'active':'';?>">
-							<a href="#"><i class="fa fa-angle-double-right"></i> Import Data <i class="fa fa-angle-left pull-right"></i></a>
+
+						<!-- 3. Referensi Biodata Dapodik (Dropdown Siswa & Orang Tua) -->
+						<li class="treeview <?=isset($educations) || isset($employments) || isset($monthly_incomes) || isset($transportations) || isset($residences) || isset($special_needs) ? 'active':'';?>">
+							<a href="#"><i class="fa fa-angle-double-right"></i> Referensi Biodata (Dapodik) <i class="fa fa-angle-left pull-right"></i></a>
 							<ul class="treeview-menu">
-								<li <?=isset($import_alumni) ? 'class="active"':'';?>><a href="<?=site_url('academic/import_alumni');?>"><i class="fa fa-angle-double-right"></i> Import Alumni</a></li>
-								<li <?=isset($import_students) ? 'class="active"':'';?>><a href="<?=site_url('academic/import_students');?>"><i class="fa fa-angle-double-right"></i> Import Peserta Didik</a></li>
+								<li <?=isset($educations) ? 'class="active"':'';?>><a href="<?=site_url('reference/educations');?>"><i class="fa fa-graduation-cap"></i> Pendidikan</a></li>
+								<li <?=isset($employments) ? 'class="active"':'';?>><a href="<?=site_url('reference/employments');?>"><i class="fa fa-briefcase"></i> Pekerjaan</a></li>
+								<li <?=isset($monthly_incomes) ? 'class="active"':'';?>><a href="<?=site_url('academic/monthly_incomes');?>"><i class="fa fa-money"></i> Penghasilan Bulanan</a></li>
+								<li <?=isset($transportations) ? 'class="active"':'';?>><a href="<?=site_url('academic/transportations');?>"><i class="fa fa-car"></i> Moda Transportasi</a></li>
+								<li <?=isset($residences) ? 'class="active"':'';?>><a href="<?=site_url('academic/residences');?>"><i class="fa fa-home"></i> Tempat Tinggal</a></li>
+								<li <?=isset($special_needs) ? 'class="active"':'';?>><a href="<?=site_url('reference/special_needs');?>"><i class="fa fa-wheelchair"></i> Kebutuhan Khusus</a></li>
 							</ul>
 						</li>
-						<li class="treeview <?=isset($academic_settings) ? 'active':'';?>">
-							<a href="#"><i class="fa fa-angle-double-right"></i> Pengaturan <i class="fa fa-angle-left pull-right"></i></a>
+
+						<!-- 4. Jadwal & Pembagian Kelas -->
+						<li class="treeview <?=isset($academic_settings) || isset($student_groups) ? 'active':'';?>">
+							<a href="#"><i class="fa fa-angle-double-right"></i> Jadwal & Pembagian Kelas <i class="fa fa-angle-left pull-right"></i></a>
 							<ul class="treeview-menu">
-								<li <?=isset($course_classes) ? 'class="active"':'';?>><a href="<?=site_url('academic/course_classes');?>"><i class="fa fa-angle-double-right"></i> Mata Pelajaran</a></li>
-								<li <?=isset($subject_teachers) ? 'class="active"':'';?>><a href="<?=site_url('academic/subject_teachers');?>"><i class="fa fa-angle-double-right"></i> Guru Mata Pelajaran</a></li>
-								<li <?=isset($class_group_settings) ? 'class="active"':'';?>><a href="<?=site_url('academic/class_group_settings');?>"><i class="fa fa-angle-double-right"></i> Wali Kelas </a></li>
-								<li <?=isset($class_group_students) ? 'class="active"':'';?>><a href="<?=site_url('academic/class_group_students/create');?>"><i class="fa fa-angle-double-right"></i> Rombongan Belajar</a></li>
+								<li <?=isset($course_classes) ? 'class="active"':'';?>><a href="<?=site_url('academic/course_classes');?>"><i class="fa fa-calendar-check-o"></i> Atur Jadwal Mapel</a></li>
+								<li <?=isset($subject_teachers) ? 'class="active"':'';?>><a href="<?=site_url('academic/subject_teachers');?>"><i class="fa fa-user"></i> Guru Pengajar</a></li>
+								<li <?=isset($class_group_settings) ? 'class="active"':'';?>><a href="<?=site_url('academic/class_group_settings');?>"><i class="fa fa-user-secret"></i> Wali Kelas</a></li>
+								<li <?=isset($class_group_students) ? 'class="active"':'';?>><a href="<?=site_url('academic/class_group_students/create');?>"><i class="fa fa-users"></i> Pembagian Kelas Siswa</a></li>
+								<li <?=isset($student_groups) ? 'class="active"':'';?>><a href="<?=site_url('academic/student_groups');?>"><i class="fa fa-exchange"></i> Mutasi Rombel</a></li>
 							</ul>
 						</li>
+
+						<!-- 5. Rekap Presensi Siswa -->
 						<li class="treeview <?=isset($student_attendance_report) ? 'active':'';?>">
-							<a href="#"><i class="fa fa-angle-double-right"></i> Rekap Presensi <i class="fa fa-angle-left pull-right"></i></a>
+							<a href="#"><i class="fa fa-angle-double-right"></i> Rekap Presensi Siswa <i class="fa fa-angle-left pull-right"></i></a>
 							<ul class="treeview-menu">
-								<li <?=isset($daily_attendance_report) ? 'class="active"':'';?>><a href="<?=site_url('academic/daily_attendance_report');?>"><i class="fa fa-angle-double-right"></i> Per Hari</a></li>
-								<li <?=isset($subject_attendance_report) ? 'class="active"':'';?>><a href="<?=site_url('academic/subject_attendance_report');?>"><i class="fa fa-angle-double-right"></i> Per Mata Pelajaran</a></li>
-								<li <?=isset($semester_attendance_report) ? 'class="active"':'';?>><a href="<?=site_url('academic/semester_attendance_report');?>"><i class="fa fa-angle-double-right"></i> Per Semester</a></li>
-								<li <?=isset($all_attendance_report) ? 'class="active"':'';?>><a href="<?=site_url('academic/student_attendance_report');?>"><i class="fa fa-angle-double-right"></i> Tampilkan Semua</a></li>
+								<li <?=isset($daily_attendance_report) ? 'class="active"':'';?>><a href="<?=site_url('academic/daily_attendance_report');?>"><i class="fa fa-calendar-o"></i> Per Hari</a></li>
+								<li <?=isset($subject_attendance_report) ? 'class="active"':'';?>><a href="<?=site_url('academic/subject_attendance_report');?>"><i class="fa fa-book"></i> Per Mata Pelajaran</a></li>
+								<li <?=isset($semester_attendance_report) ? 'class="active"':'';?>><a href="<?=site_url('academic/semester_attendance_report');?>"><i class="fa fa-file-text-o"></i> Per Semester</a></li>
+								<li <?=isset($all_attendance_report) ? 'class="active"':'';?>><a href="<?=site_url('academic/student_attendance_report');?>"><i class="fa fa-list-alt"></i> Tampilkan Semua</a></li>
 							</ul>
 						</li>
-						<li <?=isset($student_groups) ? 'class="active"':'';?>><a href="<?=site_url('academic/student_groups');?>"><i class="fa fa-angle-double-right"></i> Rombongan Belajar</a></li>
+
+						<!-- 6. Grafik & Import Data -->
+						<li class="treeview <?=isset($academic_chart) || isset($academic_import) ? 'active':'';?>">
+							<a href="#"><i class="fa fa-angle-double-right"></i> Analitik & Import Data <i class="fa fa-angle-left pull-right"></i></a>
+							<ul class="treeview-menu">
+								<li <?=isset($by_class_groups) ? 'class="active"':'';?>><a href="<?=site_url('academic/by_class_groups');?>"><i class="fa fa-pie-chart"></i> Grafik Per Kelas</a></li>
+								<li <?=isset($by_student_status) ? 'class="active"':'';?>><a href="<?=site_url('academic/by_student_status');?>"><i class="fa fa-bar-chart"></i> Grafik Status Siswa</a></li>
+								<li <?=isset($by_end_date) ? 'class="active"':'';?>><a href="<?=site_url('academic/by_end_date');?>"><i class="fa fa-line-chart"></i> Grafik Tahun Lulus</a></li>
+								<li <?=isset($import_students) ? 'class="active"':'';?>><a href="<?=site_url('academic/import_students');?>"><i class="fa fa-upload"></i> Import Peserta Didik</a></li>
+								<li <?=isset($import_alumni) ? 'class="active"':'';?>><a href="<?=site_url('academic/import_alumni');?>"><i class="fa fa-upload"></i> Import Alumni</a></li>
+							</ul>
+						</li>
 					</ul>
 				</li>
 			<?php } ?>
