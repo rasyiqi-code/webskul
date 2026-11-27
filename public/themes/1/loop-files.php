@@ -10,7 +10,7 @@
 		page++;
 		var data = {
 			page_number: page,
-			slug: '<?=service('uri')->getSegment(2)?>'
+			slug: '<?=_segment(2)?>'
 		};
 		if ( page <= parseInt(total_page) ) {
 			_H.Loading( true );

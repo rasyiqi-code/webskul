@@ -12,9 +12,9 @@
 
 	function get_posts() {
 		page++;
-		var segment_1 = '<?=service('uri')->getSegment(1)?>';
-		var segment_2 = '<?=service('uri')->getSegment(2)?>';
-		var segment_3 = '<?=service('uri')->getSegment(3)?>';
+		var segment_1 = '<?=_segment(1)?>';
+		var segment_2 = '<?=_segment(2)?>';
+		var segment_3 = '<?=_segment(3)?>';
 		var url = '';
 		var data = {
 			page_number: page

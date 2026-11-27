@@ -132,7 +132,7 @@
 		</div>
 
 		<!--  /NAVIGATION MENU -->
-		<?php if ( ! service('uri')->getSegment(1)) { ?>
+		<?php if ( ! _segment(1)) { ?>
 			<!-- IMAGE SLIDERS -->
 			<?php $query = get_image_sliders(); if ($query->getNumRows() > 0) { ?>
 				<div class="container <?php $quotes = get_quotes(); echo $quotes->getNumRows() == 0 ? 'mb-3' : ''?>">

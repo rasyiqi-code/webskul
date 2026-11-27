@@ -10,7 +10,7 @@ function get_post_comments() {
 	page++;
 	var data = {
 		page_number: page,
-		comment_post_id: '<?=service('uri')->getSegment(2)?>'
+		comment_post_id: '<?=_segment(2)?>'
 	};
 	if ( page <= parseInt(total_page) ) {
 		$.post( _BASE_URL + 'public/post_comments/get_post_comments', data, function( response ) {
@@ -128,7 +128,7 @@ function get_post_comments() {
 					<div class="card-footer">
 						<div class="form-group row mb-0">
 							<div class="offset-sm-3 col-sm-9">
-								<input type="hidden" name="comment_post_id" id="comment_post_id" value="<?=service('uri')->getSegment(2)?>">
+								<input type="hidden" name="comment_post_id" id="comment_post_id" value="<?=_segment(2)?>">
 								<button type="button" onclick="post_comments(); return false;" class="btn btn-success rounded-0"><i class="fa fa-send"></i> Submit</button>
 							</div>
 						</div>
@@ -137,7 +137,7 @@ function get_post_comments() {
 			<?php } ?>
 
 			<!-- Get Anther Posts -->
-			<?php $query = $post_type == 'post' ? get_related_posts($query->post_categories, _toInteger(service('uri')->getSegment(2))) : get_another_pages(_toInteger(service('uri')->getSegment(2)), 5); if ($query->getNumRows() > 0) { ?>
+			<?php $query = $post_type == 'post' ? get_related_posts($query->post_categories, _toInteger(_segment(2))) : get_another_pages(_toInteger(_segment(2)), 5); if ($query->getNumRows() > 0) { ?>
 				<h5 class="page-title mt-3 mb-3"><?=$post_type == 'post' ? 'Tulisan':'Halaman'?> Lainnya</h5>
 				<?php foreach($query->getResult() as $row) { ?>
 					<div class="card rounded-0 border border-secondary mb-3">

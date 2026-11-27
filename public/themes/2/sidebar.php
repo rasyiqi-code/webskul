@@ -1,6 +1,6 @@
 <div class="col-lg-4 col-md-4 col-sm-12 sidebar">
 	<!-- Sambutan Kepala Sekolah  -->
-	<?php if ( ! in_array(service('uri')->getSegment(1), ['sambutan-kepala-sekolah', 'sambutan-rektor', 'sambutan-ketua', 'sambutan-direktur'])) { ?>
+	<?php if ( ! in_array(_segment(1), ['sambutan-kepala-sekolah', 'sambutan-rektor', 'sambutan-ketua', 'sambutan-direktur'])) { ?>
 		<div class="card rounded-0 border border-secondary mb-3">
 			<img src="<?=base_url('media_library/images/').__session('school_profile')['headmaster_photo'];?>" class="card-img-top rounded-0">
 			<div class="card-body">
@@ -15,7 +15,7 @@
 	<?php } ?>
 
 	<?php $links = get_links(); if ($links->getNumRows() > 0) { ?>
-		<h5 class="page-title mb-3 <?=!in_array(service('uri')->getSegment(1), ['sambutan-kepala-sekolah', 'sambutan-rektor', 'sambutan-ketua', 'sambutan-direktur']) ? 'mt-3' : ''?>">Tautan</h5>
+		<h5 class="page-title mb-3 <?=!in_array(_segment(1), ['sambutan-kepala-sekolah', 'sambutan-rektor', 'sambutan-ketua', 'sambutan-direktur']) ? 'mt-3' : ''?>">Tautan</h5>
 		<div class="list-group">
 			<?php foreach($links->getResult() as $row) { ?>
 				<a href="<?=$row->link_url?>" class="list-group-item list-group-item-action rounded-0" target="<?=$row->link_target?>"><?=$row->link_title?></a>
