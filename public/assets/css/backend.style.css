@@ -589,3 +589,40 @@ div.tagsinput span.tag { background: var(--m-primary); color: #fff; border: 0; b
    .content-wrapper { background: #fff; margin: 0; }
    .box { box-shadow: none; border: 1px solid #ddd; }
 }
+
+
+/* ==========================================================================
+   17. TACTILE MICRO-INTERACTIONS & MODAL ENHANCEMENTS (MY-SKILL STANDARDS)
+   ========================================================================== */
+.modal.fade .modal-dialog {
+   transform: translate(0, -15px) scale(0.98);
+   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease-out;
+}
+.modal.in .modal-dialog {
+   transform: translate(0, 0) scale(1);
+}
+.modal-backdrop.in {
+   opacity: 0.45 !important;
+   backdrop-filter: blur(5px);
+   -webkit-backdrop-filter: blur(5px);
+}
+.box-header .input-group .keyword {
+   border-radius: var(--m-radius-sm) 0 0 var(--m-radius-sm) !important;
+   font-size: 12.5px;
+   padding-left: 12px;
+   min-width: 280px;
+   border: 1px solid var(--m-border);
+}
+.box-header .input-group .keyword:focus {
+   border-color: var(--m-primary);
+   box-shadow: 0 0 0 3px rgba(78,115,223,.15);
+}
+.skin-dark .main-sidebar {
+   box-shadow: 2px 0 10px rgba(0,0,0,.08);
+}
+.skin-dark .sidebar-menu > li > a {
+   transition: all 0.18s ease;
+}
+.skin-dark .sidebar-menu > li:hover > a {
+   padding-left: 18px;
+}

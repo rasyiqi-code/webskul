@@ -14,7 +14,7 @@
             <div class="col-xs-12 col-sm-12 col-md-12">
                <div class="box-tools">
                 <div class="input-group input-group-sm">
-                  <input type="text" class="form-control keyword pull-right rounded-0" placeholder="Press enter to search, press escape to clear">
+                  <input type="text" class="form-control keyword pull-right" placeholder="Cari data... (Tekan Enter untuk mencari, Esc untuk reset)">
                   <div class="input-group-btn grid-button"></div>
                 </div>
               </div>
@@ -62,8 +62,8 @@
             </div>
             <div class="modal-footer">
                <div class="btn-group col-md-8 col-md-offset-4" id="container_upload">
-                  <button class="btn btn-sm btn-primary btn-flat submit"></button>
-                  <button type="reset" class="btn btn-sm btn-warning btn-flat reset"><i class="fa fa-refresh"></i> RESET</button>
+                  <button class="btn btn-sm btn-primary submit"></button>
+                  <button type="reset" class="btn btn-sm btn-warning reset"><i class="fa fa-refresh"></i> RESET</button>
                </div>
            </div>
          </div>

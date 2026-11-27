@@ -68,6 +68,7 @@ class M_admission_subject_scores extends BaseModel
             return;
         }
 
+        $this->db->transStart();
         foreach ($students as $student) {
             foreach ($details as $detail) {
                 $exists = $this->db->table($this->table)
@@ -85,6 +86,7 @@ class M_admission_subject_scores extends BaseModel
                 }
             }
         }
+        $this->db->transComplete();
     }
 
     /**
@@ -153,6 +155,7 @@ class M_admission_subject_scores extends BaseModel
 
         // Check if multiple scores passed: [ ['id' => 1, 'score' => 80], ... ]
         if (is_array($data) && isset($data[0]) && is_array($data[0])) {
+            $this->db->transStart();
             $updated = 0;
             foreach ($data as $item) {
                 if (isset($item['id'])) {
@@ -166,7 +169,8 @@ class M_admission_subject_scores extends BaseModel
                     }
                 }
             }
-            return $updated > 0;
+            $this->db->transComplete();
+            return $this->db->transStatus() && $updated > 0;
         }
 
         return parent::save($data);

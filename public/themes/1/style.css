@@ -1618,3 +1618,164 @@ a:hover {
     bottom: 30px;
   }
 }
+
+
+/* ==========================================================================
+   18. SUB-VIEWS & DIRECTORY COMPONENTS (MY-SKILL STANDARDS)
+   ========================================================================== */
+
+/* Gallery & Albums */
+.card-gallery-modern {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+  transition: all var(--transition-normal);
+}
+.card-gallery-modern:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md) !important;
+  border-color: rgba(37, 99, 235, 0.3);
+}
+.card-gallery-img-box {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--gray-100);
+}
+.card-gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+.card-gallery-modern:hover .card-gallery-img {
+  transform: scale(1.06);
+}
+.btn-gallery-zoom-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  color: var(--white);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+.card-gallery-modern:hover .btn-gallery-zoom-overlay {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Video Cards */
+.card-video-modern {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+  transition: all var(--transition-normal);
+}
+.card-video-modern:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md) !important;
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+/* Profile Cards (Guru, Siswa, Alumni) */
+.card-profile-modern {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+  transition: all var(--transition-normal);
+}
+.card-profile-modern:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md) !important;
+  border-color: rgba(37, 99, 235, 0.35);
+}
+.profile-photo {
+  border: 3px solid var(--white);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+.badge-accent {
+  background-color: var(--primary-subtle);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+.profile-details div {
+  margin-bottom: 3px;
+}
+
+/* Contact & Info Cards */
+.contact-info-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  transition: all var(--transition-normal);
+}
+.contact-info-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+.contact-info-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+.contact-map-wrapper {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--gray-200);
+}
+.contact-form-card,
+.speech-article-card,
+.polling-chart-card,
+.admission-card,
+.form-modern-card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--gray-200);
+}
+
+/* Related / Recommended Posts */
+.card-related {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+}
+.card-related:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--primary);
+}
+
+/* Empty States */
+.empty-state-card {
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--gray-300);
+}
+
+/* Form Additions */
+.rounded-custom-left {
+  border-top-left-radius: var(--radius-md) !important;
+  border-bottom-left-radius: var(--radius-md) !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.rounded-custom-right {
+  border-top-right-radius: var(--radius-md) !important;
+  border-bottom-right-radius: var(--radius-md) !important;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}

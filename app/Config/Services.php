@@ -19,14 +19,35 @@ use CodeIgniter\Config\BaseService;
  */
 class Services extends BaseService
 {
-    /*
-     * public static function example($getShared = true)
-     * {
-     *     if ($getShared) {
-     *         return static::getSharedInstance('example');
-     *     }
-     *
-     *     return new \CodeIgniter\Example();
-     * }
-     */
+    public static function admission(bool $getShared = true)
+    {
+        if ($getShared) {
+            return static::getSharedInstance('admission');
+        }
+        return new \App\Libraries\Admission();
+    }
+
+    public static function exam_cards(bool $getShared = true)
+    {
+        if ($getShared) {
+            return static::getSharedInstance('exam_cards');
+        }
+        return new \App\Libraries\Exam_cards();
+    }
+
+    public static function exam_attendances(bool $getShared = true)
+    {
+        if ($getShared) {
+            return static::getSharedInstance('exam_attendances');
+        }
+        return new \App\Libraries\Exam_attendances();
+    }
+
+    public static function meeting_attendances(bool $getShared = true)
+    {
+        if ($getShared) {
+            return static::getSharedInstance('meeting_attendances');
+        }
+        return new \App\Libraries\Meeting_attendances();
+    }
 }

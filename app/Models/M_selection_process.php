@@ -76,6 +76,7 @@ class M_selection_process extends BaseModel
             }
         }
 
+        $this->db->transStart();
         $builder = $this->db->table('users');
         $builder->set('selection_result', $selectionResult);
         $builder->set('updated_by', __session('user_id'));
@@ -91,10 +92,12 @@ class M_selection_process extends BaseModel
             $builder->set('major_id', _toInteger($selectionResult));
         }
         $builder->whereIn('id', $studentIds);
-        $query = $builder->update();
+        $builder->update();
+        $this->db->transComplete();
+        $success = $this->db->transStatus();
         return [
-            'status' => $query ? 'success' : 'error',
-            'message' => $query ? 'Proses seleksi sudah tersimpan' : 'Proses seleksi tidak tersimpan'
+            'status' => $success ? 'success' : 'error',
+            'message' => $success ? 'Proses seleksi sudah tersimpan' : 'Proses seleksi tidak tersimpan'
         ];
     }
 }
