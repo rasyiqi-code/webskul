@@ -79,26 +79,31 @@
 			<?php if (has_privilege('blog')) { ?>
 				<li class="treeview <?=isset($blog) ? 'active':'';?>">
 					<a href="#">
-						<i class="fa fa-edit"></i> <span>BLOG</span> <i class="fa fa-angle-left pull-right"></i>
+						<i class="fa fa-newspaper-o"></i> <span>PUBLIKASI & KONTEN</span> <i class="fa fa-angle-left pull-right"></i>
 					</a>
 					<ul class="treeview-menu">
-						<li <?=isset($image_sliders) ? 'class="active"':'';?>><a href="<?=site_url('blog/image_sliders');?>"><i class="fa fa-angle-double-right"></i> Gambar Slide</a></li>
-						<li <?=isset($messages) ? 'class="active"':'';?>><a href="<?=site_url('blog/messages');?>"><i class="fa fa-angle-double-right"></i> Pesan Masuk</a></li>
-						<li <?=isset($links) ? 'class="active"':'';?>><a href="<?=site_url('blog/links');?>"><i class="fa fa-angle-double-right"></i> Tautan</a></li>
-						<li <?=isset($pages) ? 'class="active"':'';?>><a href="<?=site_url('blog/pages');?>"><i class="fa fa-angle-double-right"></i> Halaman</a></li>
 						<li class="treeview <?=isset($posts) ? 'active':'';?>">
-							<a href="#"><i class="fa fa-angle-double-right"></i> Tulisan <i class="fa fa-angle-left pull-right"></i></a>
+							<a href="#"><i class="fa fa-angle-double-right"></i> Berita & Artikel <i class="fa fa-angle-left pull-right"></i></a>
 							<ul class="treeview-menu">
-								<li <?=isset($all_posts) ? 'class="active"':'';?>><a href="<?=site_url('blog/posts');?>"><i class="fa fa-angle-double-right"></i> Semua Tulisan</a></li>
-								<li <?=isset($post_create) ? 'class="active"':'';?>><a href="<?=site_url('blog/posts/create');?>"><i class="fa fa-angle-double-right"></i> Tambah Baru</a></li>
-								<li <?=isset($post_categories) ? 'class="active"':'';?>><a href="<?=site_url('blog/post_categories');?>"><i class="fa fa-angle-double-right"></i> Kategori Tulisan</a></li>
-								<li <?=isset($post_comments) ? 'class="active"':'';?>><a href="<?=site_url('blog/post_comments');?>"><i class="fa fa-angle-double-right"></i> Komentar</a></li>
-								<li <?=isset($tags) ? 'class="active"':'';?>><a href="<?=site_url('blog/tags');?>"><i class="fa fa-angle-double-right"></i> Tags</a></li>
+								<li <?=isset($all_posts) ? 'class="active"':'';?>><a href="<?=site_url('blog/posts');?>"><i class="fa fa-list"></i> Semua Tulisan</a></li>
+								<li <?=isset($post_create) ? 'class="active"':'';?>><a href="<?=site_url('blog/posts/create');?>"><i class="fa fa-pencil"></i> Tambah Baru</a></li>
+								<li <?=isset($post_categories) ? 'class="active"':'';?>><a href="<?=site_url('blog/post_categories');?>"><i class="fa fa-folder-o"></i> Kategori Tulisan</a></li>
+								<li <?=isset($post_comments) ? 'class="active"':'';?>><a href="<?=site_url('blog/post_comments');?>"><i class="fa fa-comments-o"></i> Komentar</a></li>
+								<li <?=isset($tags) ? 'class="active"':'';?>><a href="<?=site_url('blog/tags');?>"><i class="fa fa-tags"></i> Tags</a></li>
 							</ul>
 						</li>
-						<li <?=isset($quotes) ? 'class="active"':'';?>><a href="<?=site_url('blog/quotes');?>"><i class="fa fa-angle-double-right"></i> Kutipan</a></li>
+						<li <?=isset($pages) ? 'class="active"':'';?>><a href="<?=site_url('blog/pages');?>"><i class="fa fa-angle-double-right"></i> Halaman Profil</a></li>
 						<li <?=isset($opening_speech) ? 'class="active"':'';?>><a href="<?=site_url('blog/opening_speech');?>"><i class="fa fa-angle-double-right"></i> Sambutan Kepala Sekolah</a></li>
-						<li <?=isset($subscribers) ? 'class="active"':'';?>><a href="<?=site_url('blog/subscribers');?>"><i class="fa fa-angle-double-right"></i> Subscriber</a></li>
+						<li <?=isset($image_sliders) ? 'class="active"':'';?>><a href="<?=site_url('blog/image_sliders');?>"><i class="fa fa-angle-double-right"></i> Banner Slide Beranda</a></li>
+						<li <?=isset($messages) ? 'class="active"':'';?>><a href="<?=site_url('blog/messages');?>"><i class="fa fa-angle-double-right"></i> Pesan Masuk (Kotak Saran)</a></li>
+						<li class="treeview <?=isset($quotes) || isset($links) || isset($subscribers) ? 'active':'';?>">
+							<a href="#"><i class="fa fa-angle-double-right"></i> Fitur Tambahan <i class="fa fa-angle-left pull-right"></i></a>
+							<ul class="treeview-menu">
+								<li <?=isset($quotes) ? 'class="active"':'';?>><a href="<?=site_url('blog/quotes');?>"><i class="fa fa-quote-left"></i> Kutipan</a></li>
+								<li <?=isset($links) ? 'class="active"':'';?>><a href="<?=site_url('blog/links');?>"><i class="fa fa-link"></i> Tautan Mitra</a></li>
+								<li <?=isset($subscribers) ? 'class="active"':'';?>><a href="<?=site_url('blog/subscribers');?>"><i class="fa fa-envelope-o"></i> Subscriber</a></li>
+							</ul>
+						</li>
 					</ul>
 				</li>
 			<?php } ?>
