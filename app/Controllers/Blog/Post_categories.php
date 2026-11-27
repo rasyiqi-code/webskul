@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Post_categories extends \App\Controllers\AdminController
 {
+    protected $m_post_categories;
+
     protected $pk = 'id';
     protected $table = 'categories';
 

@@ -4,6 +4,8 @@ namespace App\Controllers;
 
 class Student_presence extends AdminController
 {
+    protected $m_meeting_attendences;
+
     public function __construct()
     {
         $this->m_meeting_attendences = model('App\Models\M_meeting_attendences');

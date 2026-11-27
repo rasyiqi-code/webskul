@@ -4,6 +4,8 @@ namespace App\Controllers\Reference;
 
 class Buildings extends \App\Controllers\AdminController
 {
+    protected $m_options;
+
     protected $pk = 'id';
     protected $table = 'options';
 

@@ -4,6 +4,8 @@ namespace App\Controllers\Users;
 
 class Students extends \App\Controllers\AdminController
 {
+    protected $m_users;
+
     protected $pk = 'id';
     protected $table = 'users';
 

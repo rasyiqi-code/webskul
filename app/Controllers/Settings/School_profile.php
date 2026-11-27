@@ -4,6 +4,8 @@ namespace App\Controllers\Settings;
 
 class School_profile extends \App\Controllers\AdminController
 {
+    protected $m_settings;
+
     protected $pk = 'id';
     protected $table = 'settings';
 

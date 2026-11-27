@@ -4,6 +4,8 @@ namespace App\Controllers\Users;
 
 class Modules extends \App\Controllers\AdminController
 {
+    protected $m_modules;
+
     protected $pk = 'id';
     protected $table = 'modules';
 

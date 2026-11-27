@@ -13,6 +13,7 @@ use CodeIgniter\Model;
  *    builder/query yang tersedia, sehingga controller hasil porting CI3
  *    dapat berjalan tanpa perubahan besar.
  */
+#[\AllowDynamicProperties]
 class BaseModel extends Model
 {
     /**

@@ -4,6 +4,8 @@ namespace App\Controllers\Settings;
 
 class Social_account extends \App\Controllers\AdminController
 {
+    protected $m_settings;
+
     protected $pk = 'id';
     protected $table = 'settings';
 

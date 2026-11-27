@@ -4,6 +4,8 @@ namespace App\Controllers\Media;
 
 class Photos extends \App\Controllers\AdminController
 {
+    protected $m_photos;
+
     protected $pk = 'id';
     protected $table = 'photos';
 

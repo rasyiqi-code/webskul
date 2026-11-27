@@ -4,6 +4,10 @@ namespace App\Controllers\Users;
 
 class User_privileges extends \App\Controllers\AdminController
 {
+    protected $m_user_groups;
+    protected $m_modules;
+    protected $m_user_privileges;
+
     protected $pk = 'id';
     protected $table = 'user_privileges';
 

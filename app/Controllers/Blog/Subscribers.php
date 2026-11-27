@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Subscribers extends \App\Controllers\AdminController
 {
+    protected $m_subscribers;
+
     protected $pk = 'id';
     protected $table = 'subscribers';
 

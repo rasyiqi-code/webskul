@@ -6,6 +6,7 @@ class Themes extends \App\Controllers\AdminController
 {
     protected $pk = 'id';
     protected $table = 'themes';
+    protected $m_themes;
 
     public function __construct()
     {

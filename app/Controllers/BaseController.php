@@ -7,6 +7,7 @@ use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 use Psr\Log\LoggerInterface;
 
+#[\AllowDynamicProperties]
 abstract class BaseController extends Controller
 {
     protected $vars = [];

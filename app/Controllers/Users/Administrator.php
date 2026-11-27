@@ -4,6 +4,9 @@ namespace App\Controllers\Users;
 
 class Administrator extends \App\Controllers\AdminController
 {
+    protected $m_users;
+    protected $m_user_groups;
+
     protected $pk = 'id';
     protected $table = 'users';
 

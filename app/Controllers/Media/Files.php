@@ -4,6 +4,9 @@ namespace App\Controllers\Media;
 
 class Files extends \App\Controllers\AdminController
 {
+    protected $m_files;
+    protected $m_file_categories;
+
     protected $pk = 'id';
     protected $table = 'files';
 

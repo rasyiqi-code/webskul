@@ -4,6 +4,8 @@ namespace App\Controllers\Appearance;
 
 class Menus extends \App\Controllers\AdminController
 {
+    protected $m_menus;
+
     protected $pk = 'id';
     protected $table = 'menus';
 

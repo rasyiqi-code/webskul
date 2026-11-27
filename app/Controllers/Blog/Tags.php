@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Tags extends \App\Controllers\AdminController
 {
+    protected $m_tags;
+
     protected $pk = 'id';
     protected $table = 'tags';
 

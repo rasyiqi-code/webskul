@@ -8,6 +8,7 @@ namespace App\Controllers;
  * Autentikasi dan cek privilege ditangani oleh Filter (AuthFilter & PrivilegeFilter),
  * bukan di sini — karena return value initController() diabaikan oleh CI4.
  */
+#[\AllowDynamicProperties]
 class AdminController extends BaseController
 {
     protected $pk;

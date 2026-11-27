@@ -4,6 +4,8 @@ namespace App\Controllers\Media;
 
 class Videos extends \App\Controllers\AdminController
 {
+    protected $m_videos;
+
     protected $pk = 'id';
     protected $table = 'posts';
 

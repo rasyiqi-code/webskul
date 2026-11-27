@@ -22,8 +22,10 @@ class M_helper extends BaseModel
      */
     public function insertData(string $table, array $dataset): bool
     {
-        $dataset['created_by'] = session('user_id');
         $db = db_connect();
+        if ($db->fieldExists('created_by', $table) && !isset($dataset['created_by'])) {
+            $dataset['created_by'] = session('user_id');
+        }
         $db->transBegin();
         $db->table($table)->insert($dataset);
 
@@ -35,8 +37,10 @@ class M_helper extends BaseModel
      */
     public function updateData(int $id, string $table, array $dataset): bool
     {
-        $dataset['updated_by'] = session('user_id');
         $db = db_connect();
+        if ($db->fieldExists('updated_by', $table) && !isset($dataset['updated_by'])) {
+            $dataset['updated_by'] = session('user_id');
+        }
         $db->transBegin();
         $db->table($table)->where('id', $id)->update($dataset);
 
@@ -48,8 +52,11 @@ class M_helper extends BaseModel
      */
     public function upsert(int $id, string $table, array $dataset): bool
     {
-        $dataset[(_isNaturalNumber($id) ? 'updated_by' : 'created_by')] = session('user_id');
         $db = db_connect();
+        $field = _isNaturalNumber($id) ? 'updated_by' : 'created_by';
+        if ($db->fieldExists($field, $table) && !isset($dataset[$field])) {
+            $dataset[$field] = session('user_id');
+        }
         $db->transBegin();
 
         if (_isNaturalNumber($id)) {
@@ -79,12 +86,15 @@ class M_helper extends BaseModel
     public function softDelete(array $ids, string $table): bool
     {
         $db = db_connect();
+        $update = ['is_deleted' => 'true'];
+        if ($db->fieldExists('deleted_by', $table)) {
+            $update['deleted_by'] = session('user_id');
+        }
+        if ($db->fieldExists('deleted_at', $table)) {
+            $update['deleted_at'] = date('Y-m-d H:i:s');
+        }
         $db->transBegin();
-        $db->table($table)->whereIn('id', $ids)->update([
-            'is_deleted' => 'true',
-            'deleted_by' => session('user_id'),
-            'deleted_at' => date('Y-m-d H:i:s'),
-        ]);
+        $db->table($table)->whereIn('id', $ids)->update($update);
 
         return $db->transStatus();
     }
@@ -107,12 +117,15 @@ class M_helper extends BaseModel
     public function restore(array $ids, string $table): bool
     {
         $db = db_connect();
+        $update = ['is_deleted' => 'false'];
+        if ($db->fieldExists('restored_by', $table)) {
+            $update['restored_by'] = session('user_id');
+        }
+        if ($db->fieldExists('restored_at', $table)) {
+            $update['restored_at'] = date('Y-m-d H:i:s');
+        }
         $db->transBegin();
-        $db->table($table)->whereIn('id', $ids)->update([
-            'is_deleted'  => 'false',
-            'restored_by' => session('user_id'),
-            'restored_at' => date('Y-m-d H:i:s'),
-        ]);
+        $db->table($table)->whereIn('id', $ids)->update($update);
 
         return $db->transStatus();
     }

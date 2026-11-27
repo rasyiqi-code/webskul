@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Pages extends \App\Controllers\AdminController
 {
+    protected $m_pages;
+
     protected $pk = 'id';
     protected $table = 'posts';
 

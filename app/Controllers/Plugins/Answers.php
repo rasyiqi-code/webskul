@@ -4,6 +4,9 @@ namespace App\Controllers\Plugins;
 
 class Answers extends \App\Controllers\AdminController
 {
+    protected $m_answers;
+    protected $m_questions;
+
     protected $pk = 'id';
     protected $table = 'answers';
 

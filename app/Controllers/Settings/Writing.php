@@ -4,6 +4,9 @@ namespace App\Controllers\Settings;
 
 class Writing extends \App\Controllers\AdminController
 {
+    protected $m_settings;
+    protected $m_post_categories;
+
     protected $pk = 'id';
     protected $table = 'settings';
 

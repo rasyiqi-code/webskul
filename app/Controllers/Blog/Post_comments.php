@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Post_comments extends \App\Controllers\AdminController
 {
+    protected $m_post_comments;
+
     protected $pk = 'id';
     protected $table = 'comments';
 

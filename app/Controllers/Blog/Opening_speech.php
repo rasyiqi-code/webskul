@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Opening_speech extends \App\Controllers\AdminController
 {
+    protected $m_posts;
+
     protected $pk = 'id';
     protected $table = 'posts';
 

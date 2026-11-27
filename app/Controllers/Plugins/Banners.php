@@ -4,6 +4,8 @@ namespace App\Controllers\Plugins;
 
 class Banners extends \App\Controllers\AdminController
 {
+    protected $m_banners;
+
     protected $pk = 'id';
     protected $table = 'links';
 

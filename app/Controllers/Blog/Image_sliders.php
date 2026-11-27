@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Image_sliders extends \App\Controllers\AdminController
 {
+    protected $m_image_sliders;
+
     protected $pk = 'id';
     protected $table = 'image_sliders';
 

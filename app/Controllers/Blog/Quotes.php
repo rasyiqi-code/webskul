@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Quotes extends \App\Controllers\AdminController
 {
+    protected $m_quotes;
+
     protected $pk = 'id';
     protected $table = 'quotes';
 

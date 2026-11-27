@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Messages extends \App\Controllers\AdminController
 {
+    protected $m_messages;
+
     protected $pk = 'id';
     protected $table = 'comments';
 

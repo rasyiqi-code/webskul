@@ -4,6 +4,8 @@ namespace App\Controllers\Blog;
 
 class Links extends \App\Controllers\AdminController
 {
+    protected $m_links;
+
     protected $pk = 'id';
     protected $table = 'links';
 

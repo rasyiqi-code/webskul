@@ -4,6 +4,8 @@ namespace App\Controllers;
 
 class Profile extends AdminController
 {
+    protected $m_users;
+
     protected $pk = 'id';
     protected $table = 'users';
 

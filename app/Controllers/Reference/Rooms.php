@@ -4,6 +4,8 @@ namespace App\Controllers\Reference;
 
 class Rooms extends \App\Controllers\AdminController
 {
+    protected $m_rooms;
+
     protected $pk = 'id';
     protected $table = 'rooms';
 

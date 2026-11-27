@@ -4,6 +4,8 @@ namespace App\Controllers\Users;
 
 class User_groups extends \App\Controllers\AdminController
 {
+    protected $m_user_groups;
+
     protected $pk = 'id';
     protected $table = 'user_groups';
 
